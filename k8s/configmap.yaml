@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: campus-app
+data:
+  LOG_LEVEL: INFO
+  LOG_FORMAT: json

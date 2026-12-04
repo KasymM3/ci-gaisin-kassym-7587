@@ -1,20 +1,33 @@
+from urllib.parse import parse_qs, urlsplit
+
+import boto3
 import pytest
+from botocore.stub import ANY, Stubber
 from fastapi.testclient import TestClient
 
 from app.config import ConfigError, load_settings
 from app.main import create_app
 from app.security import check_password
+from app.storage import S3Storage
 
 GOOD_KEY = "x" * 40
 
 
 @pytest.fixture
-def client(tmp_path, monkeypatch):
+def app_env(tmp_path, monkeypatch):
     monkeypatch.setenv("SECRET_KEY", GOOD_KEY)
     monkeypatch.setenv("DB_URL", "sqlite://")
     monkeypatch.setenv("STORAGE_BACKEND", "local")
     monkeypatch.setenv("BUCKET", str(tmp_path / "uploads"))
     monkeypatch.setenv("APP_OWNER", "Test Student 123")
+    monkeypatch.delenv("PASSWORD_REQUIRE_SYMBOL", raising=False)
+    monkeypatch.delenv("PASSWORD_REQUIRE_SYMBOL_FILE", raising=False)
+    monkeypatch.delenv("PASSWORD_MIN_LENGTH", raising=False)
+    monkeypatch.delenv("PASSWORD_MIN_LENGTH_FILE", raising=False)
+
+
+@pytest.fixture
+def client(app_env):
     with TestClient(create_app()) as c:
         yield c
 
@@ -52,6 +65,40 @@ def test_attachment_roundtrip(client):
     assert client.get(f"/api/items/{item_id}/attachment").content == b"hello"
 
 
+def test_s3_attachment_download_redirect(app_env, monkeypatch):
+    bucket = "campus-test-attachments"
+    monkeypatch.setenv("STORAGE_BACKEND", "s3")
+    monkeypatch.setenv("BUCKET", bucket)
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "test-key")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "test-secret")
+    monkeypatch.setenv("AWS_DEFAULT_REGION", "us-east-1")
+    monkeypatch.setenv("AWS_IGNORE_CONFIGURED_ENDPOINT_URLS", "true")
+    s3 = S3Storage(bucket).client
+    monkeypatch.setattr(boto3, "client", lambda *args, **kwargs: s3)
+
+    with Stubber(s3) as stubber, TestClient(create_app()) as client:
+        stubber.add_response(
+            "put_object", {}, {"Bucket": bucket, "Key": ANY, "Body": b"hello", "ContentType": "text/plain"}
+        )
+        item_id = client.post("/api/items", json={"title": "with file"}).json()["id"]
+        path = f"/api/items/{item_id}/attachment"
+        assert client.get(path, follow_redirects=False).status_code == 404
+        assert client.post(path, files={"file": ("episode.txt", b"hello", "text/plain")}).status_code == 200
+        response = client.get(path, follow_redirects=False)
+        stubber.assert_no_pending_responses()
+
+    assert response.status_code == 307
+    assert response.headers["cache-control"] == "no-store"
+    url = urlsplit(response.headers["location"])
+    assert url.scheme == "https"
+    assert url.hostname == f"{bucket}.s3.amazonaws.com"
+    assert url.path.startswith(f"/items/{item_id}/")
+    query = parse_qs(url.query)
+    assert query["X-Amz-Expires"] == ["300"]
+    assert query["X-Amz-Signature"][0]
+    assert query["response-content-disposition"] == ['attachment; filename="episode.txt"']
+
+
 def test_metrics(client):
     client.post("/api/items", json={"title": "m"})
     body = client.get("/metrics").text
@@ -66,6 +113,33 @@ def test_password_checker(client):
     assert weak["rules"]["not_common"] is False
     assert check_password("Str0ng!Passw0rd#2026")["ok"] is True
     assert check_password("Short1!", min_length=12)["rules"]["min_length"] is False
+
+
+@pytest.mark.parametrize(
+    ("password", "accepted", "has_symbol"),
+    [("Short123", False, False), ("CloudPodcast2026Ab", True, False), ("CloudPodcast2026Ab!", True, True)],
+)
+def test_variant_password_policy(client, password, accepted, has_symbol):
+    result = client.post("/api/admin/check-password", json={"password": password}).json()
+    assert result["ok"] is accepted
+    assert result["require_symbol"] is False
+    assert result["rules"]["has_symbol"] is has_symbol
+
+
+def test_required_password_symbol(app_env, monkeypatch):
+    monkeypatch.setenv("PASSWORD_REQUIRE_SYMBOL", "true")
+    with TestClient(create_app()) as client:
+        missing = client.post("/api/admin/check-password", json={"password": "CloudPodcast2026Ab"}).json()
+        assert missing["require_symbol"] is True
+        assert missing["ok"] is False
+        present = client.post("/api/admin/check-password", json={"password": "CloudPodcast2026Ab!"}).json()
+        assert present["ok"] is True
+
+
+def test_invalid_password_symbol_setting(app_env, monkeypatch):
+    monkeypatch.setenv("PASSWORD_REQUIRE_SYMBOL", "sometimes")
+    with pytest.raises(ConfigError, match="PASSWORD_REQUIRE_SYMBOL"):
+        load_settings()
 
 
 def test_secret_key_required(monkeypatch):

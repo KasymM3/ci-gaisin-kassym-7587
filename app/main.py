@@ -7,9 +7,10 @@ import sys
 import time
 import uuid
 from contextlib import asynccontextmanager
+from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException, Query, Request, UploadFile
-from fastapi.responses import HTMLResponse, JSONResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, CollectorRegistry, Counter, Gauge, Histogram, generate_latest
 from pydantic import BaseModel, Field
 from sqlalchemy import select
@@ -19,7 +20,7 @@ from .config import ConfigError, Settings, load_settings
 from .db import Database, Item
 from .logs import setup_logging
 from .security import check_password
-from .storage import make_storage
+from .storage import S3Storage, make_storage
 
 log = logging.getLogger("campus")
 HOSTNAME = socket.gethostname()
@@ -206,13 +207,29 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             item = get_or_404(s, item_id)
             if not item.attachment_key:
                 raise HTTPException(404, "no attachment")
+            filename = item.attachment_name or "attachment"
+            encoded_name = quote(filename, safe="")
+            disposition = (
+                f"attachment; filename*=UTF-8''{encoded_name}"
+                if encoded_name != filename
+                else f'attachment; filename="{filename}"'
+            )
+            if isinstance(storage, S3Storage):
+                return RedirectResponse(
+                    storage.presigned_get_url(item.attachment_key, disposition),
+                    headers={"cache-control": "no-store"},
+                )
             data = storage.get(item.attachment_key)
-            headers = {"content-disposition": f'attachment; filename="{item.attachment_name}"'}
+            headers = {"content-disposition": disposition}
             return Response(data, media_type=item.attachment_type or "application/octet-stream", headers=headers)
 
     @app.post("/api/admin/check-password")
     def password_policy(body: PasswordIn):
-        return check_password(body.password, settings.password_min_length)
+        return check_password(
+            body.password,
+            min_length=settings.password_min_length,
+            require_symbol=settings.password_require_symbol,
+        )
 
     return app
 

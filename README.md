@@ -71,6 +71,7 @@ secrets are mounted).
 | `APP_VERSION`, `GIT_SHA` | no | set by your CI | Shown on `/info`; useful to prove which release is running. |
 | `LOG_LEVEL`, `LOG_FORMAT` | no | `INFO`, `json` | Logging. Keep JSON in production. |
 | `PASSWORD_MIN_LENGTH` | no | `12` | Used by the password checker. |
+| `PASSWORD_REQUIRE_SYMBOL` | no | `false` | Set to `true` to require punctuation in passwords. |
 
 Cloud credentials are **not** configured here. boto3 (AWS) and
 google-cloud-storage (GCP) use their default credential chains: an instance
@@ -91,7 +92,17 @@ Never put access keys in the image, the repo or `.env` files you commit.
 | `POST/GET /api/items/{id}/attachment` | Upload / download a file (multipart field `file`, max 10 MB) |
 | `POST /api/admin/check-password` | `{"password": "..."}` → which policy rules pass |
 
+With `STORAGE_BACKEND=s3`, attachment downloads redirect to a presigned URL valid for up to five minutes.
+
 Interactive API docs: `http://localhost:8000/docs`.
+
+## PostgreSQL roles
+
+On the deployment database `campus`, run `app/sql/postgres_roles.sql` as a
+PostgreSQL superuser before starting the app. The script makes `admin` the owner
+of `items` and gives `app_rw` read/write access and `app_ro` read access. Use
+`app_rw` in `DB_URL` and run schema changes as `admin`. The local Compose
+quickstart uses `app_rw` as the PostgreSQL bootstrap superuser.
 
 ## What's in the repo
 
@@ -129,3 +140,58 @@ course and variant:
 
 Keep the app code mostly as it is: you're graded on how you build, ship, secure
 and run it, not on new features.
+
+## Этап 3. Terraform для персонального варианта
+
+В [terraform/terraform.tfvars](terraform/terraform.tfvars) находятся параметры проекта
+`ci-gaisin-kassym-7587`. Terraform описывает VPC с публичными и приватными
+подсетями, ALB, k3s на EC2 с автомасштабированием рабочих узлов, PostgreSQL
+на двух отдельных ВМ, S3, ECR и алерты CloudWatch. В
+[REPORT.md](REPORT.md) указано, где применяется каждый параметр.
+
+Эти команды нужно выполнить из корня проекта в терминале WSL.
+
+```bash
+umask 077
+install -d -m 0700 terraform/.terraform/state
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform fmt -check -recursive
+terraform -chdir=terraform validate
+```
+
+Эти команды инициализируют провайдеры и проверяют конфигурацию без создания
+ресурсов AWS. `terraform plan` после обычного `terraform init` покажет
+будущие изменения. `terraform apply` создаёт ресурсы и требует AWS-учётку
+с правами на создание IAM-ролей и остальных описанных ресурсов. State с
+паролями хранится в каталоге `terraform/.terraform/state/` внутри WSL.
+Сохраняй в Git `terraform.tfvars` и `.terraform.lock.hcl`.
+
+AWS Budgets отправляет уведомление в SNS при превышении 25 USD. Чтобы
+получать письма от AWS Budgets и CloudWatch, задай `TF_VAR_notification_email`
+перед планом и подтверди подписку SNS. EC2, ALB и NAT Gateway рассчитаны на
+короткие учебные запуски. Одна только круглосуточная работа ALB и NAT
+Gateway в `us-east-1` превышает 25 USD в месяц. Перед запуском оцени
+стоимость и запланируй удаление ресурсов после проверки.
+[Тарифы VPC](https://aws.amazon.com/vpc/pricing/)
+и [тарифы ELB](https://aws.amazon.com/elasticloadbalancing/pricing/).
+
+### Когда инфраструктура будет развёрнута
+
+Приложение собирается для `linux/arm64`. Terraform выводит адрес ECR в
+`image_repository`. После публикации образа и настройки доступа `kubectl`
+к k3s через SSM передай полный тег образа в `bash scripts/deploy.sh <image>`.
+Скрипт берёт параметры ConfigMap и HPA из Terraform, а пароль БД и ключ
+приложения читает из SSM и передаёт в Kubernetes Secret.
+
+У ALB на этом этапе учебный HTTP-вход. Приложение получает доступ к
+вложениям через роль рабочих EC2-узлов и IMDSv2, поэтому на этих узлах
+следует запускать только доверенные контейнеры. Манифест в
+`k8s/monitoring/` подготавливает сбор метрик для Prometheus.
+
+Логические копии сохраняет таймер `campus-backup.timer`. Для восстановления
+можно выполнить `sudo /opt/campus/restore.sh s3://BUCKET/backups/FILE.dump campus_restore`
+на ВМ с доступом к бакету и работающим PostgreSQL. Для учебного
+переключения сначала останови первичную ВМ и дождись состояния `stopped`, затем выполни
+`sudo /opt/campus/failover.sh --primary-stopped` на реплике. Перезапусти
+деплой с `DB_HOST_OVERRIDE=<адрес реплики>` и проверь запись через ALB.
+Оставь прежнюю первичную ВМ выключенной до восстановления репликации.
