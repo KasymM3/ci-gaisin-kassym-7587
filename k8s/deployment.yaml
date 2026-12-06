@@ -87,6 +87,10 @@ spec:
             limits:
               cpu: 500m
               memory: 256Mi
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sleep", "10"]
           livenessProbe:
             httpGet:
               path: /healthz
