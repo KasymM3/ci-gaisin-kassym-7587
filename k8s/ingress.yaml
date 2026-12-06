@@ -1,7 +1,7 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: campus-app
+  name: podcast-app
 spec:
   ingressClassName: traefik
   rules:
@@ -11,6 +11,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: campus-app
+                name: podcast-app
                 port:
                   name: http

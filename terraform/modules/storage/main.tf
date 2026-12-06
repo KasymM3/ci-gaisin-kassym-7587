@@ -1,21 +1,11 @@
-variable "prefix" {
-  type = string
+locals {
+  bucket_name = coalesce(var.bucket_name, "${var.prefix}-storage")
 }
-
-variable "backup_retention_days" {
-  type = number
-}
-
-variable "rpo_hours" {
-  type = number
-}
-
-data "aws_caller_identity" "current" {}
-data "aws_partition" "current" {}
 
 resource "aws_s3_bucket" "data" {
-  bucket = "${var.prefix}-${data.aws_caller_identity.current.account_id}"
-  tags   = { Name = "${var.prefix}-data" }
+  bucket        = local.bucket_name
+  force_destroy = false
+  tags          = { Name = local.bucket_name }
 }
 
 resource "aws_s3_bucket_public_access_block" "data" {
@@ -44,29 +34,49 @@ resource "aws_s3_bucket_versioning" "data" {
   }
 }
 
+resource "aws_s3_bucket_ownership_controls" "data" {
+  bucket = aws_s3_bucket.data.id
+
+  rule {
+    object_ownership = "BucketOwnerEnforced"
+  }
+}
+
 resource "aws_s3_bucket_lifecycle_configuration" "data" {
   bucket = aws_s3_bucket.data.id
 
   rule {
-    id     = "attachment-versions"
+    id     = "attachments-storage-transition"
     status = "Enabled"
 
     filter {
-      prefix = "items/"
+      and {
+        prefix                   = "attachments/"
+        object_size_greater_than = 131071
+      }
     }
 
     transition {
       days          = 30
-      storage_class = "STANDARD_IA"
-    }
-
-    noncurrent_version_expiration {
-      noncurrent_days = var.backup_retention_days
+      storage_class = "INTELLIGENT_TIERING"
     }
   }
 
   rule {
-    id     = "logical-backups"
+    id     = "cleanup-old-attachment-versions"
+    status = "Enabled"
+
+    filter {
+      prefix = "attachments/"
+    }
+
+    noncurrent_version_expiration {
+      noncurrent_days = 30
+    }
+  }
+
+  rule {
+    id     = "backup-retention"
     status = "Enabled"
 
     filter {
@@ -82,25 +92,25 @@ resource "aws_s3_bucket_lifecycle_configuration" "data" {
     }
   }
 
+  rule {
+    id     = "cleanup-backup-delete-markers"
+    status = "Enabled"
+
+    filter {
+      prefix = "backups/"
+    }
+
+    expiration {
+      expired_object_delete_marker = true
+    }
+  }
+
   depends_on = [aws_s3_bucket_versioning.data]
-}
-
-resource "aws_iam_role" "snapshots" {
-  name = "${var.prefix}-dlm"
-  assume_role_policy = jsonencode({
-    Version   = "2012-10-17"
-    Statement = [{ Effect = "Allow", Action = "sts:AssumeRole", Principal = { Service = "dlm.amazonaws.com" } }]
-  })
-}
-
-resource "aws_iam_role_policy_attachment" "snapshots" {
-  role       = aws_iam_role.snapshots.name
-  policy_arn = "arn:${data.aws_partition.current.partition}:iam::aws:policy/service-role/AWSDataLifecycleManagerServiceRole"
 }
 
 resource "aws_dlm_lifecycle_policy" "database" {
   description        = "${var.prefix} PostgreSQL volume snapshots"
-  execution_role_arn = aws_iam_role.snapshots.arn
+  execution_role_arn = var.snapshot_role_arn
   state              = "ENABLED"
 
   policy_details {
@@ -112,9 +122,8 @@ resource "aws_dlm_lifecycle_policy" "database" {
       copy_tags = true
 
       create_rule {
-        interval      = var.rpo_hours
-        interval_unit = "HOURS"
-        times         = ["00:00"]
+        # Start after the S3 backup window to spread disk I/O.
+        cron_expression = "cron(15 0/${var.backup_interval_hours} * * ? *)"
       }
 
       retain_rule {
@@ -123,30 +132,29 @@ resource "aws_dlm_lifecycle_policy" "database" {
       }
     }
   }
-
-  depends_on = [aws_iam_role_policy_attachment.snapshots]
 }
 
 resource "aws_ecr_repository" "app" {
-  name = var.prefix
+  name                 = "${var.prefix}-app"
+  image_tag_mutability = "IMMUTABLE"
 
   image_scanning_configuration {
     scan_on_push = true
   }
 }
 
-output "bucket_name" {
-  value = aws_s3_bucket.data.id
-}
-
-output "bucket_arn" {
-  value = aws_s3_bucket.data.arn
-}
-
-output "image_repository_arn" {
-  value = aws_ecr_repository.app.arn
-}
-
-output "image_repository_url" {
-  value = aws_ecr_repository.app.repository_url
+resource "aws_ecr_lifecycle_policy" "app" {
+  repository = aws_ecr_repository.app.name
+  policy = jsonencode({
+    rules = [{
+      rulePriority = 1
+      description  = "Retain 10 images for rollback"
+      selection = {
+        tagStatus   = "any"
+        countType   = "imageCountMoreThan"
+        countNumber = 10
+      }
+      action = { type = "expire" }
+    }]
+  })
 }

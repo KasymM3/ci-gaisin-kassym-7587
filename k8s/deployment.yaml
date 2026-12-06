@@ -1,16 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: campus-app
+  name: podcast-app
 spec:
   replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
-      app: campus-app
+      app: podcast-app
   template:
     metadata:
       labels:
-        app: campus-app
+        app: podcast-app
     spec:
       automountServiceAccountToken: false
       nodeSelector:
@@ -21,23 +26,49 @@ spec:
           whenUnsatisfiable: ScheduleAnyway
           labelSelector:
             matchLabels:
-              app: campus-app
+              app: podcast-app
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
         seccompProfile:
           type: RuntimeDefault
+      initContainers:
+        - name: stage-secrets
+          image: podcast-app:configure-with-deploy-script
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              umask 077
+              install -m 0400 /secret-source/DB_PASSWORD /app-secrets/DB_PASSWORD
+              install -m 0400 /secret-source/SECRET_KEY /app-secrets/SECRET_KEY
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: secret-source
+              mountPath: /secret-source
+              readOnly: true
+            - name: app-secrets
+              mountPath: /app-secrets
       containers:
         - name: app
-          image: campus-app:configure-with-deploy-script
+          image: podcast-app:configure-with-deploy-script
           ports:
             - name: http
               containerPort: 8000
           envFrom:
             - configMapRef:
-                name: campus-app
-            - secretRef:
-                name: campus-app
+                name: podcast-app
+          env:
+            - name: DB_PASSWORD_FILE
+              value: /app-secrets/DB_PASSWORD
+            - name: SECRET_KEY_FILE
+              value: /app-secrets/SECRET_KEY
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -46,10 +77,13 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
+            - name: app-secrets
+              mountPath: /app-secrets
+              readOnly: true
           resources:
             requests:
               cpu: 100m
-              memory: 96Mi
+              memory: 128Mi
             limits:
               cpu: 500m
               memory: 256Mi
@@ -62,6 +96,14 @@ spec:
               path: /readyz
               port: http
       volumes:
+        - name: secret-source
+          secret:
+            secretName: podcast-app
+            defaultMode: 0440
+        - name: app-secrets
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Mi
         - name: tmp
           emptyDir:
             sizeLimit: 64Mi

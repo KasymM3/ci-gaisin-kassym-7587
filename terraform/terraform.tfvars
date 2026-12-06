@@ -15,3 +15,5 @@ password_require_symbol = false
 alert_cpu_pct           = 70
 alert_5xx_per_min       = 20
 backup_retention_days   = 30
+github_repository       = "KasymM3/ci-gaisin-kassym-7587"
+github_branch           = "main"

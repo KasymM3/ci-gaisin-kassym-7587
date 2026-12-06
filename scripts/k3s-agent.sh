@@ -4,17 +4,25 @@ umask 077
 
 install -d -m 0755 /etc/rancher/k3s /usr/local/libexec/k3s
 token_path=/etc/rancher/k3s/agent-token
+token_ready=false
 for attempt in {1..120}; do
     token=$(aws ssm get-parameter --name "$TOKEN_PARAMETER" --with-decryption \
         --query Parameter.Value --output text 2>/dev/null) || token=
-    if [[ "$token" == K10*::* ]]; then
+    # The parameter can still contain the former server's CA hash during replacement.
+    if [[ "$token" =~ ^K10([0-9a-f]{64})::node: ]] &&
+        ca_digest=$(curl -fkSs --max-time 5 "$K3S_URL/cacerts" 2>/dev/null | sha256sum) &&
+        [[ "${ca_digest%% *}" == "${BASH_REMATCH[1]}" ]]; then
         printf '%s\n' "$token" > "$token_path"
+        token_ready=true
         break
     fi
     sleep 5
 done
 unset token
-test -s "$token_path"
+if [[ "$token_ready" != true ]]; then
+    printf 'No secure token matches the k3s server CA at %s\n' "$K3S_URL" >&2
+    exit 1
+fi
 
 metadata_token=$(curl -fsS --retry 5 -X PUT -H 'X-aws-ec2-metadata-token-ttl-seconds: 60' \
     http://169.254.169.254/latest/api/token)

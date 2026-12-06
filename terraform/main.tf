@@ -13,8 +13,23 @@ data "aws_ssm_parameter" "ami" {
 }
 
 locals {
-  prefix            = var.resource_prefix
-  ingress_node_port = 30080
+  prefix                = var.resource_prefix
+  ingress_node_port     = 30080
+  join_token_name       = "/${local.prefix}/k3s/token"
+  backup_interval_hours = max(1, floor(var.rpo_hours / 2))
+
+  database_hosts = {
+    primary = cidrhost(module.network.db_cidrs[0], 10)
+    replica = cidrhost(module.network.db_cidrs[1], 10)
+  }
+
+  database_parameter_names = {
+    admin       = "/${local.prefix}/db/admin"
+    app_rw      = "/${local.prefix}/db/app-rw"
+    app_ro      = "/${local.prefix}/db/app-ro"
+    replication = "/${local.prefix}/db/replication"
+    app-key     = "/${local.prefix}/app/secret-key"
+  }
 }
 
 module "network" {
@@ -33,8 +48,25 @@ module "security" {
 module "storage" {
   source                = "./modules/storage"
   prefix                = local.prefix
+  bucket_name           = var.storage_bucket_name
   backup_retention_days = var.backup_retention_days
-  rpo_hours             = var.rpo_hours
+  backup_interval_hours = local.backup_interval_hours
+  snapshot_role_arn     = module.iam.snapshot_role_arn
+}
+
+module "iam" {
+  source                   = "./modules/iam"
+  prefix                   = local.prefix
+  region                   = var.region
+  bucket_arn               = module.storage.bucket_arn
+  image_repository_arn     = module.storage.image_repository_arn
+  join_token_name          = local.join_token_name
+  database_parameter_names = local.database_parameter_names
+  database_primary_ip      = local.database_hosts.primary
+  vpc_id                   = module.network.vpc_id
+  github_repository        = var.github_repository
+  github_branch            = var.github_branch
+  github_oidc_provider_arn = var.github_oidc_provider_arn
 }
 
 module "loadbalancer" {
@@ -42,27 +74,29 @@ module "loadbalancer" {
   prefix            = local.prefix
   vpc_id            = module.network.vpc_id
   public_subnets    = module.network.public_subnets
-  security_group_id = module.security.lb_group_id
+  security_group_id = module.security.lb_sg_id
   ingress_node_port = local.ingress_node_port
 }
 
 module "cluster" {
-  source               = "./modules/cluster"
-  prefix               = local.prefix
-  region               = var.region
-  ami                  = nonsensitive(data.aws_ssm_parameter.ami.value)
-  security_group_id    = module.security.cluster_group_id
-  subnet_ids           = module.network.app_subnets
-  server_ip            = cidrhost(module.network.app_cidrs[0], 10)
-  bucket_arn           = module.storage.bucket_arn
-  image_repository_arn = module.storage.image_repository_arn
-  target_group_arn     = module.loadbalancer.target_group_arn
-  ingress_node_port    = local.ingress_node_port
-  cluster              = var.cluster
-  traffic_pattern      = var.traffic_pattern
-  scale_cpu_pct        = max(1, var.alert_cpu_pct - 10)
+  source                   = "./modules/cluster"
+  prefix                   = local.prefix
+  region                   = var.region
+  ami                      = nonsensitive(data.aws_ssm_parameter.ami.value)
+  security_group_id        = module.security.app_sg_id
+  server_security_group_id = module.security.k3s_server_sg_id
+  subnet_ids               = module.network.app_subnets
+  server_ip                = cidrhost(module.network.app_cidrs[0], 10)
+  join_token_name          = local.join_token_name
+  server_profile_name      = module.iam.k3s_server_profile_name
+  agent_profile_name       = module.iam.k3s_agent_profile_name
+  target_group_arn         = module.loadbalancer.target_group_arn
+  ingress_node_port        = local.ingress_node_port
+  cluster                  = var.cluster
+  traffic_pattern          = var.traffic_pattern
+  scale_cpu_pct            = max(1, var.alert_cpu_pct - 10)
 
-  depends_on = [module.network]
+  depends_on = [module.network, module.security]
 }
 
 module "database" {
@@ -71,19 +105,20 @@ module "database" {
   region                  = var.region
   ami                     = nonsensitive(data.aws_ssm_parameter.ami.value)
   subnet_ids              = module.network.db_subnets
-  subnet_cidrs            = module.network.db_cidrs
+  hosts                   = local.database_hosts
   app_cidrs               = module.network.app_cidrs
   availability_zones      = module.network.availability_zones
-  security_group_id       = module.security.db_group_id
+  security_group_id       = module.security.db_sg_id
   bucket_name             = module.storage.bucket_name
-  bucket_arn              = module.storage.bucket_arn
+  instance_profile_name   = module.iam.db_profile_name
+  parameter_names         = local.database_parameter_names
   db_engine               = var.db_engine
   password_min_length     = var.password_min_length
   password_require_symbol = var.password_require_symbol
-  rpo_hours               = var.rpo_hours
+  backup_interval_hours   = local.backup_interval_hours
   rto_hours               = var.rto_hours
 
-  depends_on = [module.network]
+  depends_on = [module.network, module.security]
 }
 
 module "monitoring" {

@@ -6,6 +6,14 @@ output "image_repository" {
   value = module.storage.image_repository_url
 }
 
+output "storage_bucket_name" {
+  value = module.storage.bucket_name
+}
+
+output "github_deploy_role_arn" {
+  value = module.iam.github_deploy_role_arn
+}
+
 output "k3s_server_instance_id" {
   value = module.cluster.server_instance_id
 }
@@ -40,8 +48,9 @@ output "kubernetes_settings" {
       },
       var.clickhouse_required ? {} : { CLICKHOUSE_URL = "" }
     )
-    hpa_cpu_target = var.hpa_cpu_target
-    project        = local.prefix
+    hpa_cpu_target   = var.hpa_cpu_target
+    image_repository = module.storage.image_repository_url
+    project          = local.prefix
     secret_paths = {
       db_password = module.database.app_password_parameter
       secret_key  = module.database.app_key_parameter

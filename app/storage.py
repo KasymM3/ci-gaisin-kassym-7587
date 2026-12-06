@@ -7,6 +7,8 @@ project requires. boto3 also honours AWS_ENDPOINT_URL (moto, MinIO...).
 
 from pathlib import Path
 
+ATTACHMENT_PREFIX = "attachments/"
+
 
 class LocalStorage:
     def __init__(self, directory: str):
@@ -45,7 +47,7 @@ class S3Storage:
 
     def check(self) -> bool:
         try:
-            self.client.head_bucket(Bucket=self.bucket)
+            self.client.list_objects_v2(Bucket=self.bucket, Prefix=ATTACHMENT_PREFIX, MaxKeys=1)
             return True
         except Exception:
             return False

@@ -77,6 +77,8 @@ def test_s3_attachment_download_redirect(app_env, monkeypatch):
     monkeypatch.setattr(boto3, "client", lambda *args, **kwargs: s3)
 
     with Stubber(s3) as stubber, TestClient(create_app()) as client:
+        stubber.add_response("list_objects_v2", {}, {"Bucket": bucket, "Prefix": "attachments/", "MaxKeys": 1})
+        assert client.get("/readyz").status_code == 200
         stubber.add_response(
             "put_object", {}, {"Bucket": bucket, "Key": ANY, "Body": b"hello", "ContentType": "text/plain"}
         )
@@ -92,7 +94,7 @@ def test_s3_attachment_download_redirect(app_env, monkeypatch):
     url = urlsplit(response.headers["location"])
     assert url.scheme == "https"
     assert url.hostname == f"{bucket}.s3.amazonaws.com"
-    assert url.path.startswith(f"/items/{item_id}/")
+    assert url.path.startswith(f"/attachments/{item_id}/")
     query = parse_qs(url.query)
     assert query["X-Amz-Expires"] == ["300"]
     assert query["X-Amz-Signature"][0]

@@ -20,7 +20,7 @@ from .config import ConfigError, Settings, load_settings
 from .db import Database, Item
 from .logs import setup_logging
 from .security import check_password
-from .storage import S3Storage, make_storage
+from .storage import ATTACHMENT_PREFIX, S3Storage, make_storage
 
 log = logging.getLogger("campus")
 HOSTNAME = socket.gethostname()
@@ -193,7 +193,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise HTTPException(413, "file too large (max 10 MB)")
         with db.session() as s:
             item = get_or_404(s, item_id)
-            key = f"items/{item_id}/{uuid.uuid4().hex}"
+            key = f"{ATTACHMENT_PREFIX}{item_id}/{uuid.uuid4().hex}"
             storage.put(key, data, file.content_type or "application/octet-stream")
             item.attachment_key, item.attachment_name = key, file.filename
             item.attachment_type = file.content_type
