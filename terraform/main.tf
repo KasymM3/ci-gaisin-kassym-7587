@@ -55,18 +55,18 @@ module "storage" {
 }
 
 module "iam" {
-  source                   = "./modules/iam"
-  prefix                   = local.prefix
-  region                   = var.region
-  bucket_arn               = module.storage.bucket_arn
-  image_repository_arn     = module.storage.image_repository_arn
-  join_token_name          = local.join_token_name
-  database_parameter_names = local.database_parameter_names
-  database_primary_ip      = local.database_hosts.primary
-  vpc_id                   = module.network.vpc_id
-  github_repository        = var.github_repository
-  github_branch            = var.github_branch
-  github_oidc_provider_arn = var.github_oidc_provider_arn
+  source                     = "./modules/iam"
+  prefix                     = local.prefix
+  region                     = var.region
+  bucket_arn                 = module.storage.bucket_arn
+  image_repository_arn       = module.storage.image_repository_arn
+  join_token_name            = local.join_token_name
+  database_parameter_names   = local.database_parameter_names
+  database_primary_ip        = local.database_hosts.primary
+  vpc_id                     = module.network.vpc_id
+  github_oidc_subject_prefix = var.github_oidc_subject_prefix
+  github_branch              = var.github_branch
+  github_oidc_provider_arn   = var.github_oidc_provider_arn
 }
 
 module "loadbalancer" {

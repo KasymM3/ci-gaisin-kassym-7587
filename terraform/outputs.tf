@@ -57,3 +57,8 @@ output "kubernetes_settings" {
     }
   }
 }
+
+output "alb_certificate_pem" {
+  description = "Public ALB certificate used to verify HTTPS from CI."
+  value       = module.loadbalancer.certificate_pem
+}

@@ -130,3 +130,7 @@ output "lb_arn_suffix" {
 output "target_arn_suffix" {
   value = aws_lb_target_group.app.arn_suffix
 }
+
+output "certificate_pem" {
+  value = tls_self_signed_cert.app.cert_pem
+}

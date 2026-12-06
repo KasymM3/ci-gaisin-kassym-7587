@@ -142,8 +142,8 @@ variable "storage_bucket_name" {
   default     = null
 }
 
-variable "github_repository" {
-  description = "GitHub repository in owner/repository format for OIDC trust."
+variable "github_oidc_subject_prefix" {
+  description = "Repository subject prefix reported by the GitHub Actions OIDC customization API."
   type        = string
 }
 
