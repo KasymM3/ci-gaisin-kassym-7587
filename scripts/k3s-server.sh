@@ -2,13 +2,41 @@
 set -euo pipefail
 umask 077
 
-dnf install -y openssl
+read_ssm_secret() {
+    local name=$1 value attempt
+    for attempt in {1..20}; do
+        if value=$(aws ssm get-parameter --name "$name" --with-decryption \
+            --query Parameter.Value --output text 2>/dev/null) && [[ -n "$value" ]]; then
+            printf '%s' "$value"
+            return
+        fi
+        sleep 5
+    done
+    printf 'Failed to read SSM parameter %s\n' "$name" >&2
+    return 1
+}
+
 install -d -m 0755 /etc/rancher/k3s /var/lib/rancher/k3s/server/manifests
 agent_secret=/etc/rancher/k3s/agent-shared-secret
-if [[ ! -s "$agent_secret" ]]; then
-    openssl rand -hex 32 > "$agent_secret"
+token=$(read_ssm_secret "$TOKEN_PARAMETER")
+# Reuse the credential if a previous server has already published the CA hash.
+if [[ "$token" == K10*::node:* ]]; then
+    token=${token#*::node:}
 fi
-cat > /etc/rancher/k3s/config.yaml <<'YAML'
+[[ "$token" =~ ^node-[[:alnum:]]{64}$ ]]
+printf '%s' "$token" > "$agent_secret"
+unset token
+
+metadata_token=$(curl -fsS --retry 5 -X PUT -H 'X-aws-ec2-metadata-token-ttl-seconds: 60' \
+    http://169.254.169.254/latest/api/token)
+zone=$(curl -fsS --retry 5 -H "X-aws-ec2-metadata-token: $metadata_token" \
+    http://169.254.169.254/latest/meta-data/placement/availability-zone)
+cat > /etc/rancher/k3s/config.yaml <<YAML
+advertise-address: "$SERVER_IP"
+tls-san:
+  - "$SERVER_IP"
+node-label:
+  - "topology.kubernetes.io/zone=$zone"
 cluster-cidr: 10.42.0.0/16
 service-cidr: 10.43.0.0/16
 agent-token-file: /etc/rancher/k3s/agent-shared-secret
@@ -27,7 +55,8 @@ metadata:
 spec:
   valuesContent: |-
     service:
-      type: NodePort
+      spec:
+        type: NodePort
     ports:
       web:
         nodePort: ${INGRESS_NODE_PORT}
@@ -43,8 +72,10 @@ timeout 300 bash -c 'until k3s kubectl get --raw=/readyz >/dev/null 2>&1; do sle
 for attempt in {1..20}; do
     if aws ssm put-parameter --name "$TOKEN_PARAMETER" --type SecureString --overwrite \
         --value file:///var/lib/rancher/k3s/server/agent-token >/dev/null; then
-        exit 0
+        break
+    fi
+    if (( attempt == 20 )); then
+        exit 1
     fi
     sleep 5
 done
-exit 1

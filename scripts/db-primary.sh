@@ -2,6 +2,7 @@
 set -euo pipefail
 
 prepare_db_disk
+install_credcheck
 if [[ ! -f "$PGDATA/PG_VERSION" ]]; then
     install -d -m 0700 -o postgres -g postgres "$PGDATA"
     runuser -u postgres -- initdb -D "$PGDATA" --auth-local=peer --auth-host=scram-sha-256
@@ -31,6 +32,11 @@ runuser -u postgres -p -- psql -X -v ON_ERROR_STOP=1 -d campus <<'SQL'
 SELECT 'CREATE ROLE replication LOGIN REPLICATION'
 WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'replication')
 \gexec
+SELECT 'CREATE ROLE postgres_exporter LOGIN'
+WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'postgres_exporter')
+\gexec
+GRANT CONNECT ON DATABASE campus TO postgres_exporter;
+GRANT pg_monitor TO postgres_exporter;
 ALTER ROLE admin PASSWORD :'admin_pw';
 ALTER ROLE app_rw PASSWORD :'rw_pw';
 ALTER ROLE app_ro PASSWORD :'ro_pw';
@@ -38,6 +44,8 @@ ALTER ROLE replication PASSWORD :'repl_pw';
 SQL
 unset ADMIN_PASSWORD APP_RW_PASSWORD APP_RO_PASSWORD REPLICATION_PASSWORD
 
+chgrp postgres /opt/campus /opt/campus/backup.sh
+chmod 0750 /opt/campus /opt/campus/backup.sh
 cat > /etc/systemd/system/campus-backup.service <<'UNIT'
 [Unit]
 Description=Upload a logical PostgreSQL backup to S3
@@ -46,16 +54,20 @@ After=postgresql.service
 
 [Service]
 Type=oneshot
+User=postgres
+UMask=0077
+PrivateTmp=true
+Environment=PGHOST=/var/run/postgresql
 EnvironmentFile=/opt/campus/operations.env
 ExecStart=/opt/campus/backup.sh
 UNIT
 
 cat > /etc/systemd/system/campus-backup.timer <<UNIT
 [Unit]
-Description=Run PostgreSQL backups every $RPO_HOURS hours
+Description=Run PostgreSQL backups every $BACKUP_INTERVAL_HOURS hours
 
 [Timer]
-OnCalendar=*-*-* 00/$RPO_HOURS:00:00 UTC
+OnCalendar=*-*-* 00/$BACKUP_INTERVAL_HOURS:00:00 UTC
 Persistent=true
 AccuracySec=1min
 RandomizedDelaySec=0

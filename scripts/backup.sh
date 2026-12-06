@@ -6,7 +6,12 @@ umask 077
 dump=$(mktemp)
 trap 'rm -f -- "$dump"' EXIT
 
-runuser -u postgres -- pg_dump --format=custom --no-password campus > "$dump"
-destination="s3://$BUCKET/backups/campus-$(date -u +%Y%m%dT%H%M%SZ).dump"
-aws s3 cp --only-show-errors "$dump" "$destination"
-printf '%s\n' "$destination"
+pg_dump --username=postgres --format=custom --no-password --file="$dump" campus
+pg_restore --list "$dump" >/dev/null
+
+key="backups/campus-$(date -u +%Y%m%dT%H%M%SZ)-$(openssl rand -hex 8).dump"
+aws s3 cp --only-show-errors "$dump" "s3://$BUCKET/$key"
+uploaded_bytes=$(aws s3api head-object --bucket "$BUCKET" --key "$key" \
+    --query ContentLength --output text)
+test "$uploaded_bytes" = "$(stat --format=%s "$dump")"
+printf 'Verified %s bytes at s3://%s/%s\n' "$uploaded_bytes" "$BUCKET" "$key"

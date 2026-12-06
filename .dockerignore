@@ -14,3 +14,9 @@ deploy
 *.md
 Makefile
 compose.yaml
+terraform/.terraform
+**/*.tfplan
+**/*.tfstate*
+**/*.pem
+**/*.key
+docs/evidence

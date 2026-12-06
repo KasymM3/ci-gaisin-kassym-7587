@@ -14,8 +14,8 @@ variable "subnet_ids" {
   type = list(string)
 }
 
-variable "subnet_cidrs" {
-  type = list(string)
+variable "hosts" {
+  type = object({ primary = string, replica = string })
 }
 
 variable "app_cidrs" {
@@ -34,8 +34,12 @@ variable "bucket_name" {
   type = string
 }
 
-variable "bucket_arn" {
+variable "instance_profile_name" {
   type = string
+}
+
+variable "parameter_names" {
+  type = map(string)
 }
 
 variable "db_engine" {
@@ -50,7 +54,7 @@ variable "password_require_symbol" {
   type = bool
 }
 
-variable "rpo_hours" {
+variable "backup_interval_hours" {
   type = number
 }
 
@@ -58,23 +62,13 @@ variable "rto_hours" {
   type = number
 }
 
-data "aws_partition" "current" {}
-
 locals {
   roles       = { primary = 0, replica = 1 }
-  hosts       = { for role, index in local.roles : role => cidrhost(var.subnet_cidrs[index], 10) }
   scripts_dir = "${path.module}/../../../scripts"
-  secret_names = {
-    admin       = "/${var.prefix}/database/admin"
-    app_rw      = "/${var.prefix}/database/app-rw"
-    app_ro      = "/${var.prefix}/database/app-ro"
-    replication = "/${var.prefix}/database/replication"
-    app-key     = "/${var.prefix}/database/app-key"
-  }
 }
 
 resource "random_password" "database" {
-  for_each = local.secret_names
+  for_each = var.parameter_names
 
   length           = each.key == "app-key" ? 48 : var.password_min_length
   special          = var.password_require_symbol
@@ -86,62 +80,12 @@ resource "random_password" "database" {
 }
 
 resource "aws_ssm_parameter" "secret" {
-  for_each = local.secret_names
+  for_each = var.parameter_names
 
   name  = each.value
   type  = "SecureString"
+  tier  = "Standard"
   value = random_password.database[each.key].result
-}
-
-resource "aws_iam_role" "db" {
-  for_each = local.roles
-
-  name = "${var.prefix}-db-${each.key}"
-  assume_role_policy = jsonencode({
-    Version   = "2012-10-17"
-    Statement = [{ Effect = "Allow", Action = "sts:AssumeRole", Principal = { Service = "ec2.amazonaws.com" } }]
-  })
-}
-
-resource "aws_iam_role_policy_attachment" "session_manager" {
-  for_each = local.roles
-
-  role       = aws_iam_role.db[each.key].name
-  policy_arn = "arn:${data.aws_partition.current.partition}:iam::aws:policy/AmazonSSMManagedInstanceCore"
-}
-
-resource "aws_iam_role_policy" "db" {
-  for_each = local.roles
-
-  role = aws_iam_role.db[each.key].name
-  name = "${var.prefix}-db-${each.key}"
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect = "Deny"
-        Action = ["ssm:GetParameter", "ssm:GetParameters", "ssm:GetParametersByPath", "ssm:GetParameterHistory"]
-        NotResource = [
-          for key, parameter in aws_ssm_parameter.secret : parameter.arn
-          if key == "replication" || (each.key == "primary" && key != "app-key")
-        ]
-      },
-      {
-        Effect   = "Allow"
-        Action   = ["s3:GetObject", "s3:PutObject"]
-        Resource = "${var.bucket_arn}/backups/*"
-      }
-    ]
-  })
-}
-
-resource "aws_iam_instance_profile" "db" {
-  for_each = local.roles
-
-  name = "${var.prefix}-db-${each.key}"
-  role = aws_iam_role.db[each.key].name
-
-  depends_on = [aws_iam_role_policy_attachment.session_manager, aws_iam_role_policy.db]
 }
 
 resource "aws_ebs_volume" "data" {
@@ -149,7 +93,7 @@ resource "aws_ebs_volume" "data" {
 
   availability_zone = var.availability_zones[each.value]
   type              = "gp3"
-  size              = 8
+  size              = 10
   encrypted         = true
   tags = {
     Name          = "${var.prefix}-${each.key}-data"
@@ -169,17 +113,18 @@ resource "aws_launch_template" "db" {
       for key, value in {
         AWS_DEFAULT_REGION      = var.region
         VOLUME_ID               = aws_ebs_volume.data[each.key].id
-        PRIMARY_HOST            = local.hosts.primary
-        REPLICA_HOST            = local.hosts.replica
-        LOCAL_HOST              = local.hosts[each.key]
+        PRIMARY_HOST            = var.hosts.primary
+        REPLICA_HOST            = var.hosts.replica
+        LOCAL_HOST              = var.hosts[each.key]
         APP_CIDRS               = join(" ", var.app_cidrs)
         BUCKET                  = var.bucket_name
         DB_ENGINE               = var.db_engine
-        RPO_HOURS               = var.rpo_hours
+        BACKUP_INTERVAL_HOURS   = var.backup_interval_hours
         RTO_SECONDS             = ceil(var.rto_hours * 3600)
         PASSWORD_MIN_LENGTH     = var.password_min_length
         PASSWORD_REQUIRE_SYMBOL = var.password_require_symbol
         REPLICATION_PARAMETER   = aws_ssm_parameter.secret["replication"].name
+        RESOURCE_PREFIX         = var.prefix
         ADMIN_PARAMETER         = aws_ssm_parameter.secret["admin"].name
         APP_RW_PARAMETER        = aws_ssm_parameter.secret["app_rw"].name
         APP_RO_PARAMETER        = aws_ssm_parameter.secret["app_ro"].name
@@ -193,11 +138,16 @@ resource "aws_launch_template" "db" {
       "cat > /opt/campus/failover.sh <<'FAILOVER'\n${file("${local.scripts_dir}/failover.sh")}\nFAILOVER",
       "chmod 0700 /opt/campus/*.sh"
     ],
-    [file("${local.scripts_dir}/db-common.sh"), file("${local.scripts_dir}/db-${each.key}.sh")]
+    [
+      file("${local.scripts_dir}/db-common.sh"),
+      file("${local.scripts_dir}/db-monitoring.sh"),
+      file("${local.scripts_dir}/db-${each.key}.sh"),
+      "configure_db_monitoring",
+    ]
   )))
 
   iam_instance_profile {
-    name = aws_iam_instance_profile.db[each.key].name
+    name = var.instance_profile_name
   }
 
   metadata_options {
@@ -209,7 +159,7 @@ resource "aws_launch_template" "db" {
     device_name = "/dev/xvda"
     ebs {
       volume_type           = "gp3"
-      volume_size           = 8
+      volume_size           = 10
       encrypted             = true
       delete_on_termination = true
     }
@@ -224,7 +174,7 @@ resource "aws_instance" "db" {
   for_each = local.roles
 
   subnet_id                   = var.subnet_ids[each.value]
-  private_ip                  = local.hosts[each.key]
+  private_ip                  = var.hosts[each.key]
   vpc_security_group_ids      = [var.security_group_id]
   associate_public_ip_address = false
 
@@ -237,6 +187,8 @@ resource "aws_instance" "db" {
 
   lifecycle {
     replace_triggered_by = [aws_launch_template.db[each.key].latest_version]
+    # EC2 reports the inherited script on the instance; the launch template owns it.
+    ignore_changes = [user_data]
   }
 }
 
@@ -249,7 +201,7 @@ resource "aws_volume_attachment" "data" {
 }
 
 output "hosts" {
-  value = local.hosts
+  value = var.hosts
 }
 
 output "instance_ids" {

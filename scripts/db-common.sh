@@ -3,6 +3,7 @@ set -euo pipefail
 
 PGDATA=/var/lib/pgsql/campus-data/data
 mount_point=/var/lib/pgsql/campus-data
+export PGHOST=/var/run/postgresql
 
 read_db_secret() {
     local parameter=$1 value
@@ -56,21 +57,56 @@ CONF
         "$AWS_DEFAULT_REGION" "$BUCKET" "$RTO_SECONDS" > /opt/campus/operations.env
 }
 
+install_credcheck() (
+    local source_dir commit checksum
+    dnf install -y gcc make postgresql17-server-devel
+    command -v pg_config >/dev/null
+    [[ -f "$(pg_config --pgxs)" ]]
+
+    commit=ac9127dfe0892579a42bd2255638f9948074a151 # credcheck v6.0
+    checksum=829d2b5fd42ebb7760f2a58554ff0a6a11c115f948a195b345cb2b20367707b8
+    source_dir=$(mktemp -d)
+    trap 'rm -rf -- "$source_dir"' EXIT
+    cd "$source_dir"
+    curl --fail --silent --show-error --location --retry 4 \
+        "https://codeload.github.com/HexaCluster/credcheck/tar.gz/$commit" \
+        --output credcheck.tar.gz
+    printf '%s  credcheck.tar.gz\n' "$checksum" | sha256sum --check --status
+    tar -xzf credcheck.tar.gz --strip-components=1
+    make with_llvm=no
+    make with_llvm=no install
+)
+
 configure_postgres() {
-    if [[ ! -f "$PGDATA/server.key" ]]; then
-        openssl req -new -x509 -nodes -days 365 -newkey rsa:2048 -subj "/CN=$LOCAL_HOST" \
-            -keyout "$PGDATA/server.key" -out "$PGDATA/server.crt"
+    local minimum_symbols=0 cert_dir=/etc/campus-db/tls
+    if [[ "$PASSWORD_REQUIRE_SYMBOL" == true ]]; then
+        minimum_symbols=1
     fi
-    chown postgres:postgres "$PGDATA/server.key" "$PGDATA/server.crt"
-    chmod 0600 "$PGDATA/server.key"
+    install -d -m 0755 /etc/campus-db
+    install -d -m 0700 -o postgres -g postgres "$cert_dir"
+    if [[ ! -s "$cert_dir/server.key" || ! -s "$cert_dir/server.crt" ]]; then
+        openssl req -new -x509 -nodes -days 365 -newkey rsa:2048 -subj "/CN=$LOCAL_HOST" \
+            -keyout "$cert_dir/server.key" -out "$cert_dir/server.crt"
+    fi
+    chown postgres:postgres "$cert_dir/server.key" "$cert_dir/server.crt"
+    chmod 0600 "$cert_dir/server.key"
 
     cat > "$PGDATA/campus.conf" <<CONF
 listen_addresses = 'localhost,$LOCAL_HOST'
+unix_socket_directories = '$PGHOST'
 password_encryption = 'scram-sha-256'
 ssl = on
+ssl_cert_file = '$cert_dir/server.crt'
+ssl_key_file = '$cert_dir/server.key'
 wal_level = replica
-max_wal_senders = 4
+max_wal_senders = 5
+hot_standby = on
 wal_keep_size = '256MB'
+shared_preload_libraries = 'credcheck'
+credcheck.password_min_length = $PASSWORD_MIN_LENGTH
+credcheck.password_min_special = $minimum_symbols
+credcheck.encrypted_password_allowed = off
+credcheck.no_password_logging = on
 CONF
     if ! grep -Fxq "include = 'campus.conf'" "$PGDATA/postgresql.conf"; then
         printf "\ninclude = 'campus.conf'\n" >> "$PGDATA/postgresql.conf"
@@ -78,6 +114,8 @@ CONF
 
     {
         printf 'local all postgres peer\n'
+        printf 'local campus postgres_exporter peer\n'
+        printf 'hostssl campus app_rw,app_ro 127.0.0.1/32 scram-sha-256\n'
         for network in $APP_CIDRS; do
             printf 'hostssl campus admin,app_rw,app_ro %s scram-sha-256\n' "$network"
         done

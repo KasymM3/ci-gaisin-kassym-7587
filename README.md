@@ -113,7 +113,7 @@ tests/               pytest suite (uses SQLite, no services needed)
 Dockerfile           multi-stage, non-root, with HEALTHCHECK
 compose.yaml         LOCAL development only
 deploy/local/        Prometheus + Grafana config for the local monitoring profile
-.github/workflows/   ci.yml: lint + tests only
+.github/workflows/   ci.yml: checks, ARM64 build, ECR and SSM deployment
 ```
 
 ## What is deliberately left for you
@@ -132,9 +132,6 @@ course and variant:
   and backups. Start from `app/sql/`, then harden it.
 - **Secrets**: a cloud secret manager (AWS Secrets Manager / SSM Parameter
   Store, or GCP Secret Manager), delivered to the app as env vars or files.
-- **CI/CD**: extend `ci.yml` with image build, security checks (secret scan,
-  image scan, dependency audit, password policy), push to a registry, deploy
-  and rollback.
 - **Monitoring and logging**: scrape `/metrics`, dashboards, alert rules,
   central collection of the JSON logs.
 
@@ -178,14 +175,17 @@ Gateway в `us-east-1` превышает 25 USD в месяц. Перед за�
 ### Когда инфраструктура будет развёрнута
 
 Приложение собирается для `linux/arm64`. Terraform выводит адрес ECR в
-`image_repository`. После публикации образа и настройки доступа `kubectl`
-к k3s через SSM передай полный тег образа в `bash scripts/deploy.sh <image>`.
-Скрипт берёт параметры ConfigMap и HPA из Terraform, а пароль БД и ключ
-приложения читает из SSM и передаёт в Kubernetes Secret.
+`image_repository` и HTTPS-адрес балансировщика в `app_url`. После публикации
+образа запусти `bash scripts/deploy.sh <image>` с доступом к Kubernetes и
+SSM. На сервере k3s можно передать путь к выгрузке
+`terraform output -json kubernetes_settings` через `KUBERNETES_SETTINGS_FILE`.
+Скрипт применяет ConfigMap и HPA, читает пароль БД и ключ приложения из SSM
+и передаёт их в Kubernetes Secret. Контейнер читает секреты из файлов.
 
-У ALB на этом этапе учебный HTTP-вход. Приложение получает доступ к
-вложениям через роль рабочих EC2-узлов и IMDSv2, поэтому на этих узлах
-следует запускать только доверенные контейнеры. Манифест в
+Порт 80 ALB перенаправляет на HTTPS. Для проверки учебного сертификата
+используй `curl --cacert` с экспортированным публичным сертификатом ACM.
+Приложение получает доступ к вложениям через роль рабочих EC2-узлов и IMDSv2.
+На этих узлах запускай только доверенные контейнеры. Манифест в
 `k8s/monitoring/` подготавливает сбор метрик для Prometheus.
 
 Логические копии сохраняет таймер `campus-backup.timer`. Для восстановления
@@ -195,3 +195,37 @@ Gateway в `us-east-1` превышает 25 USD в месяц. Перед за�
 `sudo /opt/campus/failover.sh --primary-stopped` на реплике. Перезапусти
 деплой с `DB_HOST_OVERRIDE=<адрес реплики>` и проверь запись через ALB.
 Оставь прежнюю первичную ВМ выключенной до восстановления репликации.
+
+### CI/CD для шагов 34–38
+
+На push и pull request запускаются Ruff, Pytest, сканирование истории Git
+через Gitleaks, аудит зависимостей Python, проверки Terraform и ARM64-сборка
+с Trivy. Критические уязвимости образа блокируют выпуск. Trivy также
+показывает замечания по Terraform для разбора в отчёте.
+
+После слияния в `main` GitHub Actions получает временный доступ через OIDC,
+публикует проверенный образ с тегом Git SHA и передаёт его digest в SSM Run
+Command. Скрипт на приватном сервере k3s выполняет rolling update, проверяет
+`/readyz` и Git SHA из `/info` через HTTPS. При ошибке скрипт восстанавливает
+предыдущие ConfigMap и ревизию Deployment и возвращает ошибку в Actions.
+Задание выпуска работает только на push в `main`.
+
+После пересоздания AWS-стенда обнови переменные **Settings → Secrets and
+variables → Actions → Variables** из выходов Terraform:
+
+| GitHub variable | Значение |
+| --- | --- |
+| `AWS_REGION` | `us-east-1` |
+| `AWS_ROLE_ARN` | `terraform -chdir=terraform output -raw github_deploy_role_arn` |
+| `RESOURCE_PREFIX` | `ci-gaisin-kassym-7587` |
+| `ECR_REPOSITORY` | Имя после первого `/` в выходе `image_repository` |
+| `K8S_DEPLOYMENT` | `podcast-app` |
+| `K3S_SERVER_INSTANCE_ID` | `terraform -chdir=terraform output -raw k3s_server_instance_id` |
+| `KUBERNETES_SETTINGS` | `terraform -chdir=terraform output -json kubernetes_settings` |
+| `APP_URL` | `terraform -chdir=terraform output -raw app_url` |
+| `ALB_CERTIFICATE_PEM` | `terraform -chdir=terraform output -raw alb_certificate_pem` |
+
+При переносе в другой GitHub-репозиторий обнови `github_oidc_subject_prefix`
+по полю `sub_claim_prefix` из
+`gh api repos/OWNER/REPO/actions/oidc/customization/sub`. Если API возвращает
+режим без immutable subject, используй `repo:OWNER/REPO`.

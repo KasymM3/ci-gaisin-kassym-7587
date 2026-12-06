@@ -100,8 +100,8 @@ variable "password_min_length" {
   type = number
 
   validation {
-    condition     = var.password_min_length == floor(var.password_min_length) && var.password_min_length >= 12 && var.password_min_length <= 64
-    error_message = "The password minimum length must be an integer between 12 and 64."
+    condition     = var.password_min_length == floor(var.password_min_length) && var.password_min_length >= 16 && var.password_min_length <= 64
+    error_message = "The password minimum length must be an integer between 16 and 64."
   }
 }
 
@@ -134,6 +134,29 @@ variable "backup_retention_days" {
     condition     = var.backup_retention_days == floor(var.backup_retention_days) && var.backup_retention_days >= 1
     error_message = "Backup retention must be a positive whole number of days."
   }
+}
+
+variable "storage_bucket_name" {
+  description = "Override the default project storage bucket name if it is already taken."
+  type        = string
+  default     = null
+}
+
+variable "github_oidc_subject_prefix" {
+  description = "Repository subject prefix reported by the GitHub Actions OIDC customization API."
+  type        = string
+}
+
+variable "github_branch" {
+  description = "GitHub branch allowed to assume the deploy role."
+  type        = string
+  default     = "main"
+}
+
+variable "github_oidc_provider_arn" {
+  description = "ARN of an existing account-wide GitHub OIDC provider. Leave unset to create one."
+  type        = string
+  default     = null
 }
 
 variable "notification_email" {

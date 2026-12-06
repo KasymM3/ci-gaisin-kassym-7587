@@ -14,6 +14,10 @@ variable "security_group_id" {
   type = string
 }
 
+variable "server_security_group_id" {
+  type = string
+}
+
 variable "subnet_ids" {
   type = list(string)
 }
@@ -22,11 +26,15 @@ variable "server_ip" {
   type = string
 }
 
-variable "bucket_arn" {
+variable "join_token_name" {
   type = string
 }
 
-variable "image_repository_arn" {
+variable "server_profile_name" {
+  type = string
+}
+
+variable "agent_profile_name" {
   type = string
 }
 
@@ -50,16 +58,14 @@ variable "scale_cpu_pct" {
   type = number
 }
 
-data "aws_partition" "current" {}
-
 locals {
-  roles       = toset(["server", "worker"])
   scripts_dir = "${path.module}/../../../scripts"
   k3s_version = "v1.34.11+k3s1"
   node_warmup = var.traffic_pattern == "steady" ? 180 : 90
   server_environment = {
     AWS_DEFAULT_REGION = var.region
     TOKEN_PARAMETER    = aws_ssm_parameter.agent_token.name
+    SERVER_IP          = var.server_ip
     K3S_VERSION        = local.k3s_version
     INGRESS_NODE_PORT  = var.ingress_node_port
   }
@@ -71,87 +77,21 @@ locals {
   }
 }
 
-resource "aws_ssm_parameter" "agent_token" {
-  name  = "/${var.prefix}/k3s/agent-token"
-  type  = "SecureString"
-  value = "pending"
+resource "random_password" "agent_token" {
+  length  = 64
+  special = false
+}
 
-  # The server publishes the secure token after its CA is created.
+resource "aws_ssm_parameter" "agent_token" {
+  name  = var.join_token_name
+  type  = "SecureString"
+  tier  = "Standard"
+  value = "node-${random_password.agent_token.result}"
+
+  # The server adds its CA hash to the same credential after starting k3s.
   lifecycle {
     ignore_changes = [value]
   }
-}
-
-resource "aws_iam_role" "nodes" {
-  for_each = local.roles
-
-  name = "${var.prefix}-${each.key}"
-  assume_role_policy = jsonencode({
-    Version   = "2012-10-17"
-    Statement = [{ Effect = "Allow", Action = "sts:AssumeRole", Principal = { Service = "ec2.amazonaws.com" } }]
-  })
-}
-
-resource "aws_iam_role_policy_attachment" "session_manager" {
-  for_each = local.roles
-
-  role       = aws_iam_role.nodes[each.key].name
-  policy_arn = "arn:${data.aws_partition.current.partition}:iam::aws:policy/AmazonSSMManagedInstanceCore"
-}
-
-resource "aws_iam_role_policy" "server_token" {
-  role = aws_iam_role.nodes["server"].name
-  name = "${var.prefix}-publish-agent-token"
-  policy = jsonencode({
-    Version   = "2012-10-17"
-    Statement = [{ Effect = "Allow", Action = "ssm:PutParameter", Resource = aws_ssm_parameter.agent_token.arn }]
-  })
-}
-
-resource "aws_iam_role_policy" "worker" {
-  role = aws_iam_role.nodes["worker"].name
-  name = "${var.prefix}-worker-application"
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      { Effect = "Allow", Action = "ssm:GetParameter", Resource = aws_ssm_parameter.agent_token.arn },
-      { Effect = "Allow", Action = "s3:ListBucket", Resource = var.bucket_arn },
-      { Effect = "Allow", Action = ["s3:GetObject", "s3:PutObject"], Resource = "${var.bucket_arn}/items/*" },
-      { Effect = "Allow", Action = "ecr:GetAuthorizationToken", Resource = "*" },
-      {
-        Effect   = "Allow"
-        Action   = ["ecr:BatchCheckLayerAvailability", "ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"]
-        Resource = var.image_repository_arn
-      },
-    ]
-  })
-}
-
-# Restrict the Parameter Store read permissions from the SSM managed policy.
-resource "aws_iam_role_policy" "parameter_access" {
-  for_each = local.roles
-
-  role = aws_iam_role.nodes[each.key].name
-  name = "${var.prefix}-restrict-parameter-reads"
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect      = "Deny"
-        Action      = ["ssm:GetParameter", "ssm:GetParameters", "ssm:GetParametersByPath", "ssm:GetParameterHistory"]
-        NotResource = aws_ssm_parameter.agent_token.arn
-      }
-    ]
-  })
-}
-
-resource "aws_iam_instance_profile" "nodes" {
-  for_each = local.roles
-
-  name = "${var.prefix}-${each.key}"
-  role = aws_iam_role.nodes[each.key].name
-
-  depends_on = [aws_iam_role_policy_attachment.session_manager, aws_iam_role_policy.server_token, aws_iam_role_policy.worker, aws_iam_role_policy.parameter_access]
 }
 
 resource "aws_launch_template" "server" {
@@ -165,7 +105,7 @@ resource "aws_launch_template" "server" {
   )))
 
   iam_instance_profile {
-    name = aws_iam_instance_profile.nodes["server"].name
+    name = var.server_profile_name
   }
 
   metadata_options {
@@ -191,7 +131,7 @@ resource "aws_launch_template" "server" {
 resource "aws_instance" "server" {
   subnet_id                   = var.subnet_ids[0]
   private_ip                  = var.server_ip
-  vpc_security_group_ids      = [var.security_group_id]
+  vpc_security_group_ids      = [var.security_group_id, var.server_security_group_id]
   associate_public_ip_address = false
 
   launch_template {
@@ -199,9 +139,11 @@ resource "aws_instance" "server" {
     version = aws_launch_template.server.latest_version
   }
 
-  tags = { Name = "${var.prefix}-k3s-server", Cluster = var.cluster }
+  tags = { Name = "${var.prefix}-k3s-server", Cluster = var.cluster, Role = "k3s-server" }
 
   lifecycle {
+    # Bootstrap data is managed by the launch template.
+    ignore_changes       = [user_data]
     replace_triggered_by = [aws_launch_template.server.latest_version]
   }
 }
@@ -218,7 +160,7 @@ resource "aws_launch_template" "worker" {
   )))
 
   iam_instance_profile {
-    name = aws_iam_instance_profile.nodes["worker"].name
+    name = var.agent_profile_name
   }
 
   metadata_options {
