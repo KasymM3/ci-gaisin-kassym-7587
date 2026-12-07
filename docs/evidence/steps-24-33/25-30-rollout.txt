@@ -1,0 +1,13 @@
+SSM command: 09d7e4d0-e7b7-4b84-8816-0150df0d8ef8
+Status: Success
+namespace/ci-gaisin-kassym-7587 unchanged
+service/podcast-app created
+ingress.networking.k8s.io/podcast-app created
+service/campus-metrics created
+configmap/campus-prometheus created
+deployment.apps/podcast-app created
+horizontalpodautoscaler.autoscaling/podcast-app created
+Waiting for deployment "podcast-app" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "podcast-app" rollout to finish: 1 of 2 updated replicas are available...
+deployment "podcast-app" successfully rolled out
+tar: k8s/configmap.yaml: time stamp 2026-12-06 13:25:07.7115276 is 3.826199553 s in the future

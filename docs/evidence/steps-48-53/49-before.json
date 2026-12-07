@@ -1,0 +1,123 @@
+{
+  "group": {
+    "AutoScalingGroupName": "ci-gaisin-kassym-7587-k3s-workers",
+    "AutoScalingGroupARN": "arn:aws:autoscaling:us-east-1:240704557651:autoScalingGroup:25fd19f0-a355-4b0a-8fa7-5a08a7786e3f:autoScalingGroupName/ci-gaisin-kassym-7587-k3s-workers",
+    "LaunchTemplate": {
+      "LaunchTemplateId": "lt-01099e02b415da226",
+      "LaunchTemplateName": "ci-gaisin-kassym-7587-k3s-worker",
+      "Version": "2"
+    },
+    "MinSize": 2,
+    "MaxSize": 4,
+    "DesiredCapacity": 2,
+    "DefaultCooldown": 300,
+    "AvailabilityZones": [
+      "us-east-1a",
+      "us-east-1b"
+    ],
+    "AvailabilityZoneIds": [
+      "use1-az1",
+      "use1-az2"
+    ],
+    "LoadBalancerNames": [],
+    "TargetGroupARNs": [
+      "arn:aws:elasticloadbalancing:us-east-1:240704557651:targetgroup/ci-gaisin-kassym-7587-app/e3e398530368042a"
+    ],
+    "HealthCheckType": "EC2",
+    "HealthCheckGracePeriod": 300,
+    "Instances": [
+      {
+        "InstanceId": "i-048f98adbef733dbb",
+        "InstanceType": "t4g.small",
+        "AvailabilityZone": "us-east-1a",
+        "AvailabilityZoneId": "use1-az1",
+        "LifecycleState": "InService",
+        "HealthStatus": "Healthy",
+        "LaunchTemplate": {
+          "LaunchTemplateId": "lt-01099e02b415da226",
+          "LaunchTemplateName": "ci-gaisin-kassym-7587-k3s-worker",
+          "Version": "2"
+        },
+        "ProtectedFromScaleIn": false
+      },
+      {
+        "InstanceId": "i-04e52b963d9b37cee",
+        "InstanceType": "t4g.small",
+        "AvailabilityZone": "us-east-1b",
+        "AvailabilityZoneId": "use1-az2",
+        "LifecycleState": "InService",
+        "HealthStatus": "Healthy",
+        "LaunchTemplate": {
+          "LaunchTemplateId": "lt-01099e02b415da226",
+          "LaunchTemplateName": "ci-gaisin-kassym-7587-k3s-worker",
+          "Version": "2"
+        },
+        "ProtectedFromScaleIn": false
+      }
+    ],
+    "CreatedTime": "2026-12-06T13:21:38.833000+00:00",
+    "SuspendedProcesses": [],
+    "VPCZoneIdentifier": "subnet-0af878dee2bcd95b8,subnet-01667750b430dfb82",
+    "EnabledMetrics": [],
+    "Tags": [
+      {
+        "ResourceId": "ci-gaisin-kassym-7587-k3s-workers",
+        "ResourceType": "auto-scaling-group",
+        "Key": "Cluster",
+        "Value": "k3s-on-autoscaled-vms",
+        "PropagateAtLaunch": true
+      },
+      {
+        "ResourceId": "ci-gaisin-kassym-7587-k3s-workers",
+        "ResourceType": "auto-scaling-group",
+        "Key": "Name",
+        "Value": "ci-gaisin-kassym-7587-k3s-worker",
+        "PropagateAtLaunch": true
+      },
+      {
+        "ResourceId": "ci-gaisin-kassym-7587-k3s-workers",
+        "ResourceType": "auto-scaling-group",
+        "Key": "Project",
+        "Value": "ci-gaisin-kassym-7587",
+        "PropagateAtLaunch": true
+      }
+    ],
+    "TerminationPolicies": [
+      "Default"
+    ],
+    "NewInstancesProtectedFromScaleIn": false,
+    "ServiceLinkedRoleARN": "arn:aws:iam::240704557651:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling",
+    "DefaultInstanceWarmup": 180,
+    "TrafficSources": [
+      {
+        "Identifier": "arn:aws:elasticloadbalancing:us-east-1:240704557651:targetgroup/ci-gaisin-kassym-7587-app/e3e398530368042a",
+        "Type": "elbv2"
+      }
+    ],
+    "AvailabilityZoneDistribution": {
+      "CapacityDistributionStrategy": "balanced-best-effort"
+    },
+    "CapacityReservationSpecification": {
+      "CapacityReservationPreference": "default"
+    },
+    "InstanceLifecyclePolicy": {
+      "RetentionTriggers": {
+        "TerminateHookAbandon": "terminate"
+      }
+    }
+  },
+  "workers": {
+    "i-048f98adbef733dbb": {
+      "node": "ip-10-244-11-200.ec2.internal-e4b0b3da",
+      "zone": "us-east-1a",
+      "ready": true,
+      "unschedulable": false
+    },
+    "i-04e52b963d9b37cee": {
+      "node": "ip-10-244-12-247.ec2.internal-1d313030",
+      "zone": "us-east-1b",
+      "ready": true,
+      "unschedulable": false
+    }
+  }
+}

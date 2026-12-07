@@ -1,0 +1,87 @@
+{
+  "CommandId": "5b24b3b0-f2dd-42f3-9114-058888e3a675",
+  "InstanceId": "i-0c838f08f23cad337",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-06T12:15:04.443Z",
+  "ExecutionEndDateTime": "2026-12-06T12:15:04.443Z"
+}
+
+UTC 2026-12-06 12:15:04
+ip-10-244-21-10.ec2.internal
+status: done
+NAME          SIZE TYPE FSTYPE MOUNTPOINTS
+nvme0n1        10G disk        
+├─nvme0n1p1    10G part xfs    /
+└─nvme0n1p128  10M part vfat   /boot/efi
+nvme1n1        10G disk xfs    /var/lib/pgsql/campus-data
+TARGET                     SOURCE       FSTYPE
+/var/lib/pgsql/campus-data /dev/nvme1n1 xfs
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme1n1     10G  194M  9.8G   2% /var/lib/pgsql/campus-data
+postgresql: active
+amazon-cloudwatch-agent: active
+campus-postgres-exporter: active
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      200     10.244.21.10:5432      0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:9187      0.0.0.0:*   
+LISTEN 0      200        127.0.0.1:5432      0.0.0.0:*   
+ version | in_recovery 
+---------+-------------
+ 17.12   | f
+(1 row)
+
+                 name                 |    setting    
+--------------------------------------+---------------
+ credcheck.encrypted_password_allowed | off
+ credcheck.password_min_length        | 16
+ credcheck.password_min_special       | 0
+ hot_standby                          | on
+ max_wal_senders                      | 5
+ password_encryption                  | scram-sha-256
+ shared_preload_libraries             | credcheck
+ ssl                                  | on
+ wal_level                            | replica
+(9 rows)
+
+pg_stat_database_numbackends{datid="16384",datname="campus"} 2
+pg_up 1
+ application_name | client_addr  |   state   | sync_state | pending_bytes 
+------------------+--------------+-----------+------------+---------------
+ walreceiver      | 10.244.22.10 | streaming | async      |             0
+(1 row)
+
+   rolname   | rolcanlogin | rolsuper | rolreplication 
+-------------+-------------+----------+----------------
+ admin       | t           | f        | f
+ app_ro      | t           | f        | f
+ app_rw      | t           | f        | f
+ replication | t           | f        | t
+(4 rows)
+
+ tableowner 
+------------
+ admin
+(1 row)
+
+NEXT                        LEFT          LAST PASSED UNIT                ACTIVATES
+Sun 2026-12-06 14:00:00 UTC 1h 44min left -    -      campus-backup.timer campus-backup.service
+
+1 timers listed.
+# /etc/systemd/system/campus-backup.timer
+[Unit]
+Description=Run PostgreSQL backups every 2 hours
+
+[Timer]
+OnCalendar=*-*-* 00/2:00:00 UTC
+Persistent=true
+AccuracySec=1min
+RandomizedDelaySec=0
+
+[Install]
+WantedBy=timers.target
+Dec 06 12:10:27 ip-10-244-21-10.ec2.internal systemd[1]: Starting campus-backup.service - Upload a logical PostgreSQL backup to S3...
+Dec 06 12:10:34 ip-10-244-21-10.ec2.internal backup.sh[32482]: Verified 4626 bytes at s3://ci-gaisin-kassym-7587-storage/backups/campus-20261206T121027Z-654b3441f4e80afd.dump
+Dec 06 12:10:35 ip-10-244-21-10.ec2.internal systemd[1]: campus-backup.service: Deactivated successfully.
+Dec 06 12:10:35 ip-10-244-21-10.ec2.internal systemd[1]: Finished campus-backup.service - Upload a logical PostgreSQL backup to S3.
+Dec 06 12:10:35 ip-10-244-21-10.ec2.internal systemd[1]: campus-backup.service: Consumed 2.580s CPU time.

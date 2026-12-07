@@ -1,0 +1,147 @@
+[
+    {
+        "Timestamp": "2026-12-06T22:05:00+05:00",
+        "Average": 1.4780742896274455,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:06:00+05:00",
+        "Average": 1.4666408341944157,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:07:00+05:00",
+        "Average": 1.4640630479434895,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:08:00+05:00",
+        "Average": 1.5263162264810184,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:09:00+05:00",
+        "Average": 1.5269010791846518,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:10:00+05:00",
+        "Average": 1.4704955217582025,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:11:00+05:00",
+        "Average": 1.4660254294411859,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:12:00+05:00",
+        "Average": 1.5135739041957132,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:13:00+05:00",
+        "Average": 1.5246658559474031,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:14:00+05:00",
+        "Average": 4.74362678883342,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:15:00+05:00",
+        "Average": 15.382431182968585,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:16:00+05:00",
+        "Average": 3.9270312062319865,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:17:00+05:00",
+        "Average": 2.0180212522737513,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:18:00+05:00",
+        "Average": 35.30522700478053,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:19:00+05:00",
+        "Average": 57.415740308656375,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:20:00+05:00",
+        "Average": 58.41135347508248,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:21:00+05:00",
+        "Average": 61.30042957630649,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:22:00+05:00",
+        "Average": 68.92927957636127,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:23:00+05:00",
+        "Average": 61.75555424427688,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:24:00+05:00",
+        "Average": 62.36098945104823,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:25:00+05:00",
+        "Average": 61.5690838637006,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:26:00+05:00",
+        "Average": 27.385086483939432,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:27:00+05:00",
+        "Average": 9.096133240550667,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:28:00+05:00",
+        "Average": 7.078119488515587,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:29:00+05:00",
+        "Average": 2.683421670319614,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:30:00+05:00",
+        "Average": 2.1649391056312037,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:31:00+05:00",
+        "Average": 2.2472837671700883,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:32:00+05:00",
+        "Average": 2.3620475512438968,
+        "Unit": "Percent"
+    },
+    {
+        "Timestamp": "2026-12-06T22:33:00+05:00",
+        "Average": 2.6699271384369694,
+        "Unit": "Percent"
+    }
+]

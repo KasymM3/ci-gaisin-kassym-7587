@@ -1,0 +1,3 @@
+t
+hostssl replication replication 10.244.22.10/32 scram-sha-256
+The drill-only rule has been removed. Streaming from the original primary is active.

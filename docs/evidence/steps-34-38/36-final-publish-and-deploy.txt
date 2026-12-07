@@ -1,0 +1,8 @@
+Publish and deploy	Assume the deploy role with OIDC	2026-12-06T15:52:50.2045882Z Authenticated as assumedRoleId AROATQCY4CJJ4TBGJZHPK:GitHubActions
+Publish and deploy	Push the scanned image to ECR	2026-12-06T15:53:06.0304902Z ECR tag 2dafeb78361f46711758b04777c1617b76a2544e points to sha256:f0c4b9a9e567aeed539f07f4b08a046209a75bce221b99856ab9f1b9cfac3f04.
+Publish and deploy	Deploy and verify through SSM	2026-12-06T15:53:06.7013213Z SSM command ed9da215-d899-4beb-bb11-5623f390276b
+Publish and deploy	Deploy and verify through SSM	2026-12-06T15:53:49.8588822Z SSM status: Success
+Publish and deploy	Deploy and verify through SSM	2026-12-06T15:53:49.8614262Z deployment "podcast-app" successfully rolled out
+Publish and deploy	Deploy and verify through SSM	2026-12-06T15:53:49.8614627Z HTTPS /readyz: {"ready":true,"checks":{"db":true,"storage":true}}
+Publish and deploy	Deploy and verify through SSM	2026-12-06T15:53:49.8615396Z HTTPS /info: {"app":"Podcast episodes","owner":"KasymM3","version":"2dafeb78361f","git_sha":"2dafeb78361f46711758b04777c1617b76a2544e","hostname":"podcast-app-6d96d6f98-gqdgm","db_engine":"postgresql","storage_backend":"s3","analytics":false}
+Publish and deploy	Deploy and verify through SSM	2026-12-06T15:53:49.8622608Z curl: (22) The requested URL returned error: 502

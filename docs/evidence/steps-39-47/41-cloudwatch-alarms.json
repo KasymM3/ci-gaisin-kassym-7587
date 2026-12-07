@@ -1,0 +1,126 @@
+[
+    {
+        "Name": "ci-gaisin-kassym-7587-http-5xx",
+        "State": "OK",
+        "Operator": "GreaterThanThreshold",
+        "Threshold": 20.0,
+        "Period": null,
+        "Queries": [
+            {
+                "Id": "total",
+                "Expression": "SUM(METRICS())",
+                "Label": "Total 5xx per minute",
+                "ReturnData": true
+            },
+            {
+                "Id": "alb_5xx",
+                "MetricStat": {
+                    "Metric": {
+                        "Namespace": "AWS/ApplicationELB",
+                        "MetricName": "HTTPCode_ELB_5XX_Count",
+                        "Dimensions": [
+                            {
+                                "Name": "LoadBalancer",
+                                "Value": "app/ci-gaisin-kassym-7587-alb/a57eae29e16f2792"
+                            }
+                        ]
+                    },
+                    "Period": 60,
+                    "Stat": "Sum"
+                },
+                "ReturnData": false
+            },
+            {
+                "Id": "target_5xx",
+                "MetricStat": {
+                    "Metric": {
+                        "Namespace": "AWS/ApplicationELB",
+                        "MetricName": "HTTPCode_Target_5XX_Count",
+                        "Dimensions": [
+                            {
+                                "Name": "LoadBalancer",
+                                "Value": "app/ci-gaisin-kassym-7587-alb/a57eae29e16f2792"
+                            },
+                            {
+                                "Name": "TargetGroup",
+                                "Value": "targetgroup/ci-gaisin-kassym-7587-app/e3e398530368042a"
+                            }
+                        ]
+                    },
+                    "Period": 60,
+                    "Stat": "Sum"
+                },
+                "ReturnData": false
+            }
+        ],
+        "AlarmActions": [
+            "arn:aws:sns:us-east-1:240704557651:ci-gaisin-kassym-7587-alerts"
+        ]
+    },
+    {
+        "Name": "ci-gaisin-kassym-7587-primary-db-disk",
+        "State": "OK",
+        "Operator": "GreaterThanThreshold",
+        "Threshold": 80.0,
+        "Period": 60,
+        "Queries": null,
+        "AlarmActions": [
+            "arn:aws:sns:us-east-1:240704557651:ci-gaisin-kassym-7587-alerts"
+        ]
+    },
+    {
+        "Name": "ci-gaisin-kassym-7587-replica-db-disk",
+        "State": "OK",
+        "Operator": "GreaterThanThreshold",
+        "Threshold": 80.0,
+        "Period": 60,
+        "Queries": null,
+        "AlarmActions": [
+            "arn:aws:sns:us-east-1:240704557651:ci-gaisin-kassym-7587-alerts"
+        ]
+    },
+    {
+        "Name": "ci-gaisin-kassym-7587-replication-lag",
+        "State": "OK",
+        "Operator": "GreaterThanThreshold",
+        "Threshold": 60.0,
+        "Period": 60,
+        "Queries": null,
+        "AlarmActions": [
+            "arn:aws:sns:us-east-1:240704557651:ci-gaisin-kassym-7587-alerts"
+        ]
+    },
+    {
+        "Name": "ci-gaisin-kassym-7587-target-latency",
+        "State": "OK",
+        "Operator": "GreaterThanOrEqualToThreshold",
+        "Threshold": 1.0,
+        "Period": 60,
+        "Queries": null,
+        "AlarmActions": [
+            "arn:aws:sns:us-east-1:240704557651:ci-gaisin-kassym-7587-alerts"
+        ]
+    },
+    {
+        "Name": "ci-gaisin-kassym-7587-unhealthy-targets",
+        "State": "OK",
+        "Operator": "GreaterThanOrEqualToThreshold",
+        "Threshold": 1.0,
+        "Period": 60,
+        "Queries": null,
+        "AlarmActions": [
+            "arn:aws:sns:us-east-1:240704557651:ci-gaisin-kassym-7587-alerts"
+        ]
+    },
+    {
+        "Name": "ci-gaisin-kassym-7587-worker-cpu",
+        "State": "OK",
+        "Operator": "GreaterThanThreshold",
+        "Threshold": 70.0,
+        "Period": 60,
+        "Queries": null,
+        "AlarmActions": [
+            "arn:aws:sns:us-east-1:240704557651:ci-gaisin-kassym-7587-alerts"
+        ]
+    }
+]

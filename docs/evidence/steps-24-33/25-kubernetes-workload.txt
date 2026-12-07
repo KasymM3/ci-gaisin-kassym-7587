@@ -1,0 +1,19 @@
+Instance: i-0be9d657adebf8ac4
+Command: 92818a17-d12b-43d1-8523-501202e94e34
+Status: Success
+
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                                                                            SELECTOR
+deployment.apps/podcast-app   2/2     2            2           3m16s   app          240704557651.dkr.ecr.us-east-1.amazonaws.com/ci-gaisin-kassym-7587-app:a4f8164292b49363d4ebce64a19cbf3194b1f578   app=podcast-app
+
+NAME                               READY   STATUS    RESTARTS      AGE     IP          NODE                                     NOMINATED NODE   READINESS GATES
+pod/podcast-app-744476cbf6-p7z46   1/1     Running   3 (15s ago)   3m15s   10.42.1.2   ip-10-244-11-200.ec2.internal-e4b0b3da   <none>           <none>
+pod/podcast-app-744476cbf6-xptd5   1/1     Running   2 (75s ago)   3m15s   10.42.2.2   ip-10-244-12-254.ec2.internal-058d7e90   <none>           <none>
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE     SELECTOR
+service/campus-metrics   ClusterIP   None            <none>        8000/TCP   3m16s   app=podcast-app
+service/podcast-app      ClusterIP   10.43.116.177   <none>        80/TCP     3m16s   app=podcast-app
+
+NAME                                    CLASS     HOSTS   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/podcast-app   traefik   *                 80      3m16s
+400 10001:10001 /app-secrets/DB_PASSWORD
+400 10001:10001 /app-secrets/SECRET_KEY

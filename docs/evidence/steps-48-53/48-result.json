@@ -1,0 +1,37 @@
+{
+  "termination_requested_utc": "2026-12-07T05:45:23+00:00",
+  "old_instance": "i-0c42e8269eded0e06",
+  "confirmed_old_state": "terminated",
+  "replacement": "i-04e52b963d9b37cee",
+  "k3s_ready_transition": "2026-12-07T05:46:10Z",
+  "replacement_ssm_online": true,
+  "replacement_alb_health": "healthy",
+  "app_ready": [
+    200,
+    {
+      "ready": true,
+      "checks": {
+        "db": true,
+        "storage": true
+      }
+    }
+  ],
+  "desired": 2,
+  "final": {
+    "i-048f98adbef733dbb": {
+      "node": "ip-10-244-11-200.ec2.internal-e4b0b3da",
+      "zone": "us-east-1a",
+      "ready": true,
+      "unschedulable": false
+    },
+    "i-04e52b963d9b37cee": {
+      "node": "ip-10-244-12-247.ec2.internal-1d313030",
+      "zone": "us-east-1b",
+      "ready": true,
+      "unschedulable": false
+    }
+  },
+  "early_probe_samples": 16,
+  "early_probe_http_200": 9,
+  "probe_limitation": "HTTP sampling stopped early when EC2 omitted the private address of a terminating instance. AWS and k3s independently verified the replacement."
+}

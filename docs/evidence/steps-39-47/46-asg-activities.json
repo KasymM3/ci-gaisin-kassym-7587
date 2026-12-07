@@ -1,0 +1,37 @@
+[
+    [
+        "2026-12-06T17:41:26.782000+00:00",
+        "2026-12-06T17:43:59+00:00",
+        "Successful",
+        "Terminating EC2 instance: i-0640c15179e98b918",
+        "At 2026-12-06T17:41:22Z a monitor alarm TargetTracking-ci-gaisin-kassym-7587-k3s-workers-AlarmLow-d8ab9f21-587d-4d93-a456-a5daf5273b47 in state ALARM triggered policy ci-gaisin-kassym-7587-steady-cpu changing the desired capacity from 3 to 2.  At 2026-12-06T17:41:26Z an instance was taken out of service in response to a difference between desired and actual capacity, shrinking the capacity from 3 to 2.  At 2026-12-06T17:41:26Z instance i-0640c15179e98b918 was selected for termination."
+    ],
+    [
+        "2026-12-06T17:25:09.496000+00:00",
+        "2026-12-06T17:28:14+00:00",
+        "Successful",
+        "Launching a new EC2 instance: i-0640c15179e98b918",
+        "At 2026-12-06T17:24:57Z a monitor alarm TargetTracking-ci-gaisin-kassym-7587-k3s-workers-AlarmHigh-77a5d1d6-2033-4b8d-b873-ac8b3d30d1eb in state ALARM triggered policy ci-gaisin-kassym-7587-steady-cpu changing the desired capacity from 2 to 3.  At 2026-12-06T17:25:07Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 2 to 3."
+    ],
+    [
+        "2026-12-06T13:22:44.408000+00:00",
+        "2026-12-06T13:25:49+00:00",
+        "Successful",
+        "Launching a new EC2 instance: i-048f98adbef733dbb",
+        "At 2026-12-06T13:22:42Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+    ],
+    [
+        "2026-12-06T13:22:44.179000+00:00",
+        "2026-12-06T13:25:49+00:00",
+        "Successful",
+        "Launching a new EC2 instance: i-0c42e8269eded0e06",
+        "At 2026-12-06T13:22:42Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+    ],
+    [
+        "2026-12-06T13:21:40.119000+00:00",
+        "2026-12-06T13:21:40+00:00",
+        "Failed",
+        "Launching a new EC2 instance.  Status Reason: Access denied when attempting to assume role arn:aws:iam::240704557651:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling. Validating load balancer configuration failed.",
+        "At 2026-12-06T13:21:38Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-06T13:21:39Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+    ]
+]

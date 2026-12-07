@@ -1,0 +1,43 @@
+SSM command: 9d37c1a3-f0f0-4a93-be6d-5120121c1117
+i-0be9d657adebf8ac4 Success 0
+NAME                                 READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/grafana              1/1     1            1           4m21s
+deployment.apps/kube-state-metrics   1/1     1            1           4m21s
+deployment.apps/prometheus           1/1     1            1           4m21s
+
+NAME                        DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR        AGE
+daemonset.apps/fluent-bit   3         3         3       3            3           campus-worker=true   4m21s
+NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/grafana              ClusterIP   10.43.2.250     <none>        3000/TCP   4m21s
+service/kube-state-metrics   ClusterIP   10.43.112.238   <none>        8080/TCP   4m21s
+service/prometheus           ClusterIP   10.43.144.106   <none>        9090/TCP   4m22s
+Prometheus scrape targets
+kube-state-metrics http://kube-state-metrics:8080/metrics up 
+podcast-app http://10.42.1.5:8000/metrics up 
+podcast-app http://10.42.1.6:8000/metrics up 
+podcast-app http://10.42.1.7:8000/metrics up 
+podcast-app http://10.42.2.7:8000/metrics up 
+podcast-app http://10.42.2.5:8000/metrics up 
+postgresql http://10.244.22.10:9187/metrics up 
+postgresql http://10.244.21.10:9187/metrics up 
+sum(rate(http_requests_total{route="/api/items"}[2m]))
+(None, '303.75124208927093')
+kube_deployment_status_replicas_available{deployment="podcast-app"}
+(None, '6')
+kube_horizontalpodautoscaler_status_desired_replicas{horizontalpodautoscaler="podcast-app"}
+(None, '6')
+sum(kube_pod_container_status_restarts_total{container="app"})
+(None, '9')
+pg_stat_database_numbackends{datname="campus"}
+('replica', '2') ('primary', '32')
+pg_replication_lag_seconds{role="replica"}
+('replica', '0')
+Podcast episodes · Operations
+Request rate
+Application 5xx per minute
+Request latency p95
+Application replicas
+Application container restarts
+PostgreSQL connections
+PostgreSQL replay lag
+Telemetry targets

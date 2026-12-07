@@ -1,0 +1,22 @@
+External WSL TCP probe
+External TCP/5432 blocked
+[
+    [
+        "10.244.22.10",
+        null
+    ],
+    [
+        "10.244.21.10",
+        null
+    ]
+]
+Temporary instance uses private app subnet and separate source SG sg-0445991a46ea963c2
+SSM command: d0efd594-2fc5-4dff-a3dd-b88db598aed8
+i-08200322444d28adb Success 0
+Untrusted EC2 TCP/5432 blocked
+SSM command: 4c0eafa3-5e2e-4348-b6a5-ca14b27aee5c
+i-048f98adbef733dbb Success 0
+k3s worker TCP/5432 connected
+shutting-down
+Temporary instance terminated: i-08200322444d28adb
+Temporary security group removed: sg-0445991a46ea963c2

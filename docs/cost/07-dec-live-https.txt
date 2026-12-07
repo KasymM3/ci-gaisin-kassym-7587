@@ -1,0 +1,18 @@
+https://ci-gaisin-kassym-7587-alb-2138921176.us-east-1.elb.amazonaws.com
+
+GET /readyz     HTTP 200
+{
+  "ready": true,
+  "checks": {
+    "db": true,
+    "storage": true
+  }
+}
+
+GET /info     HTTP 200
+{
+  "app": "Podcast episodes",
+  "version": "2dafeb78361f",
+  "db_engine": "postgresql",
+  "storage_backend": "s3"
+}

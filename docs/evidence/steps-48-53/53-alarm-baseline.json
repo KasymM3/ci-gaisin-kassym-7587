@@ -1,0 +1,55 @@
+{
+  "alarm": {
+    "AlarmName": "ci-gaisin-kassym-7587-worker-cpu",
+    "AlarmArn": "arn:aws:cloudwatch:us-east-1:240704557651:alarm:ci-gaisin-kassym-7587-worker-cpu",
+    "AlarmConfigurationUpdatedTimestamp": "2026-12-06T22:17:37.404000+05:00",
+    "ActionsEnabled": true,
+    "OKActions": [
+      "arn:aws:sns:us-east-1:240704557651:ci-gaisin-kassym-7587-alerts"
+    ],
+    "AlarmActions": [
+      "arn:aws:sns:us-east-1:240704557651:ci-gaisin-kassym-7587-alerts"
+    ],
+    "InsufficientDataActions": [],
+    "StateValue": "OK",
+    "StateReason": "Threshold Crossed: 3 datapoints [2.0180212522737513 (06/12/26 17:17:00), 3.9270312062319865 (06/12/26 17:16:00), 15.382431182968585 (06/12/26 17:15:00)] were not greater than the threshold (70.0).",
+    "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-12-06T17:18:18.181+0000\",\"startDate\":\"2026-12-06T17:15:00.000+0000\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[15.382431182968585,3.9270312062319865,2.0180212522737513],\"threshold\":70.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-06T17:17:00.000+0000\",\"sampleCount\":2.0,\"value\":2.0180212522737513}]}",
+    "StateUpdatedTimestamp": "2026-12-06T22:18:18.184000+05:00",
+    "MetricName": "CPUUtilization",
+    "Namespace": "AWS/EC2",
+    "Statistic": "Average",
+    "Dimensions": [
+      {
+        "Name": "AutoScalingGroupName",
+        "Value": "ci-gaisin-kassym-7587-k3s-workers"
+      }
+    ],
+    "Period": 60,
+    "EvaluationPeriods": 3,
+    "Threshold": 70.0,
+    "ComparisonOperator": "GreaterThanThreshold",
+    "TreatMissingData": "notBreaching",
+    "StateTransitionedTimestamp": "2026-12-06T22:18:18.184000+05:00"
+  },
+  "credit_balances": {
+    "i-048f98adbef733dbb": {
+      "Timestamp": "2026-12-07T10:58:00+05:00",
+      "Average": 353.82658695,
+      "Unit": "Count"
+    },
+    "i-04e52b963d9b37cee": {
+      "Timestamp": "2026-12-07T10:58:00+05:00",
+      "Average": 3.5201071833333333,
+      "Unit": "Count"
+    }
+  },
+  "begin": "2026-12-07T06:04:08+00:00",
+  "workers": [
+    "i-048f98adbef733dbb",
+    "i-04e52b963d9b37cee"
+  ],
+  "cpu_quota_percent_of_one_core": {
+    "i-04e52b963d9b37cee": 114,
+    "i-048f98adbef733dbb": 196
+  }
+}

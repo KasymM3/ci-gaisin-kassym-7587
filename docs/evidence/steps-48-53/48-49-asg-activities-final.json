@@ -1,0 +1,50 @@
+[
+  {
+    "ActivityId": "eb06893c-3aa0-ae31-48f8-3495b1f0b4b6",
+    "AutoScalingGroupName": "ci-gaisin-kassym-7587-k3s-workers",
+    "Description": "Moving EC2 instance out of Standby: i-04e52b963d9b37cee",
+    "Cause": "At 2026-12-07T05:51:30Z instance i-04e52b963d9b37cee was moved out of standby in response to a user request, increasing the capacity from 1 to 2.",
+    "StartTime": "2026-12-07T05:51:30.347000+00:00",
+    "EndTime": "2026-12-07T05:54:43+00:00",
+    "StatusCode": "Successful",
+    "Progress": 100,
+    "Details": "{\"Availability Zone ID\":\"use1-az2\",\"Subnet ID\":\"subnet-01667750b430dfb82\",\"Availability Zone\":\"us-east-1b\"}",
+    "AutoScalingGroupARN": "arn:aws:autoscaling:us-east-1:240704557651:autoScalingGroup:25fd19f0-a355-4b0a-8fa7-5a08a7786e3f:autoScalingGroupName/ci-gaisin-kassym-7587-k3s-workers"
+  },
+  {
+    "ActivityId": "6996893c-3270-c473-17b8-588cb6175f02",
+    "AutoScalingGroupName": "ci-gaisin-kassym-7587-k3s-workers",
+    "Description": "Moving EC2 instance to Standby: i-04e52b963d9b37cee",
+    "Cause": "At 2026-12-07T05:49:16Z instance i-04e52b963d9b37cee was moved to standby in response to a user request, shrinking the capacity from 2 to 1.",
+    "StartTime": "2026-12-07T05:49:16.209000+00:00",
+    "EndTime": "2026-12-07T05:49:47+00:00",
+    "StatusCode": "Successful",
+    "Progress": 100,
+    "Details": "{\"Availability Zone ID\":\"use1-az2\",\"Subnet ID\":\"subnet-01667750b430dfb82\",\"Availability Zone\":\"us-east-1b\"}",
+    "AutoScalingGroupARN": "arn:aws:autoscaling:us-east-1:240704557651:autoScalingGroup:25fd19f0-a355-4b0a-8fa7-5a08a7786e3f:autoScalingGroupName/ci-gaisin-kassym-7587-k3s-workers"
+  },
+  {
+    "ActivityId": "2d36893c-25cb-c1ae-1802-d190da95520c",
+    "AutoScalingGroupName": "ci-gaisin-kassym-7587-k3s-workers",
+    "Description": "Launching a new EC2 instance: i-04e52b963d9b37cee",
+    "Cause": "At 2026-12-07T05:45:47Z an instance was launched in response to an unhealthy instance needing to be replaced.",
+    "StartTime": "2026-12-07T05:45:49.040000+00:00",
+    "EndTime": "2026-12-07T05:48:53+00:00",
+    "StatusCode": "Successful",
+    "Progress": 100,
+    "Details": "{\"Availability Zone ID\":\"use1-az2\",\"Subnet ID\":\"subnet-01667750b430dfb82\",\"Availability Zone\":\"us-east-1b\"}",
+    "AutoScalingGroupARN": "arn:aws:autoscaling:us-east-1:240704557651:autoScalingGroup:25fd19f0-a355-4b0a-8fa7-5a08a7786e3f:autoScalingGroupName/ci-gaisin-kassym-7587-k3s-workers"
+  },
+  {
+    "ActivityId": "2d86893c-25ab-f36a-fec5-6cfa80d2fd00",
+    "AutoScalingGroupName": "ci-gaisin-kassym-7587-k3s-workers",
+    "Description": "Terminating EC2 instance: i-0c42e8269eded0e06",
+    "Cause": "At 2026-12-07T05:45:46Z an instance was taken out of service in response to an EC2 health check indicating it has been terminated or stopped.",
+    "StartTime": "2026-12-07T05:45:47.004000+00:00",
+    "EndTime": "2026-12-07T05:46:19+00:00",
+    "StatusCode": "Successful",
+    "Progress": 100,
+    "Details": "{\"Availability Zone ID\":\"use1-az2\",\"Subnet ID\":\"subnet-01667750b430dfb82\",\"Availability Zone\":\"us-east-1b\"}",
+    "AutoScalingGroupARN": "arn:aws:autoscaling:us-east-1:240704557651:autoScalingGroup:25fd19f0-a355-4b0a-8fa7-5a08a7786e3f:autoScalingGroupName/ci-gaisin-kassym-7587-k3s-workers"
+  }
+]

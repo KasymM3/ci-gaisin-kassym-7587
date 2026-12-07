@@ -1,0 +1,33 @@
+Captured 2026-12-06T13:29:07.291143+00:00
+
+$ aws autoscaling describe-policies --auto-scaling-group-name ci-gaisin-kassym-7587-k3s-workers --region us-east-1 --output json --no-cli-pager
+{
+    "ScalingPolicies": [
+        {
+            "AutoScalingGroupName": "ci-gaisin-kassym-7587-k3s-workers",
+            "PolicyName": "ci-gaisin-kassym-7587-steady-cpu",
+            "PolicyARN": "arn:aws:autoscaling:us-east-1:240704557651:scalingPolicy:734b090e-135e-4bed-8a64-e472ef8e9eb9:autoScalingGroupName/ci-gaisin-kassym-7587-k3s-workers:policyName/ci-gaisin-kassym-7587-steady-cpu",
+            "PolicyType": "TargetTrackingScaling",
+            "StepAdjustments": [],
+            "Alarms": [
+                {
+                    "AlarmName": "TargetTracking-ci-gaisin-kassym-7587-k3s-workers-AlarmHigh-77a5d1d6-2033-4b8d-b873-ac8b3d30d1eb",
+                    "AlarmARN": "arn:aws:cloudwatch:us-east-1:240704557651:alarm:TargetTracking-ci-gaisin-kassym-7587-k3s-workers-AlarmHigh-77a5d1d6-2033-4b8d-b873-ac8b3d30d1eb"
+                },
+                {
+                    "AlarmName": "TargetTracking-ci-gaisin-kassym-7587-k3s-workers-AlarmLow-d8ab9f21-587d-4d93-a456-a5daf5273b47",
+                    "AlarmARN": "arn:aws:cloudwatch:us-east-1:240704557651:alarm:TargetTracking-ci-gaisin-kassym-7587-k3s-workers-AlarmLow-d8ab9f21-587d-4d93-a456-a5daf5273b47"
+                }
+            ],
+            "TargetTrackingConfiguration": {
+                "PredefinedMetricSpecification": {
+                    "PredefinedMetricType": "ASGAverageCPUUtilization"
+                },
+                "TargetValue": 60.0,
+                "DisableScaleIn": false
+            },
+            "Enabled": true
+        }
+    ]
+}
+

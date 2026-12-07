@@ -1,0 +1,32 @@
+{
+  "AlarmName": "ci-gaisin-kassym-7587-worker-cpu",
+  "AlarmArn": "arn:aws:cloudwatch:us-east-1:240704557651:alarm:ci-gaisin-kassym-7587-worker-cpu",
+  "AlarmConfigurationUpdatedTimestamp": "2026-12-06T22:17:37.404000+05:00",
+  "ActionsEnabled": true,
+  "OKActions": [
+    "arn:aws:sns:us-east-1:240704557651:ci-gaisin-kassym-7587-alerts"
+  ],
+  "AlarmActions": [
+    "arn:aws:sns:us-east-1:240704557651:ci-gaisin-kassym-7587-alerts"
+  ],
+  "InsufficientDataActions": [],
+  "StateValue": "OK",
+  "StateReason": "Threshold Crossed: 1 datapoint [16.542601731600293 (07/12/26 06:09:00)] was not greater than the threshold (70.0).",
+  "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-12-07T06:10:18.183+0000\",\"startDate\":\"2026-12-07T06:07:00.000+0000\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[77.80954022417073,77.76792034757833,16.542601731600293],\"threshold\":70.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-07T06:09:00.000+0000\",\"sampleCount\":2.0,\"value\":16.542601731600293}]}",
+  "StateUpdatedTimestamp": "2026-12-07T11:10:18.184000+05:00",
+  "MetricName": "CPUUtilization",
+  "Namespace": "AWS/EC2",
+  "Statistic": "Average",
+  "Dimensions": [
+    {
+      "Name": "AutoScalingGroupName",
+      "Value": "ci-gaisin-kassym-7587-k3s-workers"
+    }
+  ],
+  "Period": 60,
+  "EvaluationPeriods": 3,
+  "Threshold": 70.0,
+  "ComparisonOperator": "GreaterThanThreshold",
+  "TreatMissingData": "notBreaching",
+  "StateTransitionedTimestamp": "2026-12-07T11:10:18.184000+05:00"
+}

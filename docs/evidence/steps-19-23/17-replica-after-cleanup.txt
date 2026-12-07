@@ -1,0 +1,17 @@
+{
+  "CommandId": "8f5bd306-e4d2-41c4-8fa7-00b36a56d151",
+  "InstanceId": "i-0c415bdc6de83c509",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-06T12:19:52.288Z",
+  "ExecutionEndDateTime": "2026-12-06T12:19:52.288Z"
+}
+
+UTC 2026-12-06 12:19:52
+UUID=fddfc6f6-4bb6-4747-8db3-ed3c6e3e11b4 /var/lib/pgsql/campus-data xfs defaults,nofail 0 2
+enabled
+ standby | remaining_test_rows 
+---------+---------------------
+ t       |                   0
+(1 row)
+

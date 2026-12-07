@@ -1,0 +1,8 @@
+apiVersion: 1
+providers:
+  - name: Podcast episodes
+    type: file
+    allowUiUpdates: false
+    updateIntervalSeconds: 20
+    options:
+      path: /var/lib/grafana/dashboards

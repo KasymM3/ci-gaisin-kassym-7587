@@ -1,0 +1,37 @@
+UTC 2026-12-06 12:16:26
+
+i-0c838f08f23cad337: CloudWatch Agent latest published datapoints
+{
+    "Metric": "mem_used_percent",
+    "Latest": {
+        "Timestamp": "2026-12-06T17:15:00+05:00",
+        "Average": 26.69461736096021,
+        "Unit": "Percent"
+    }
+}
+{
+    "Metric": "disk_used_percent",
+    "Latest": {
+        "Timestamp": "2026-12-06T17:15:00+05:00",
+        "Average": 1.9041817143278301,
+        "Unit": "Percent"
+    }
+}
+
+i-0c415bdc6de83c509: CloudWatch Agent latest published datapoints
+{
+    "Metric": "mem_used_percent",
+    "Latest": {
+        "Timestamp": "2026-12-06T17:14:00+05:00",
+        "Average": 26.80028461987482,
+        "Unit": "Percent"
+    }
+}
+{
+    "Metric": "disk_used_percent",
+    "Latest": {
+        "Timestamp": "2026-12-06T17:14:00+05:00",
+        "Average": 1.7434174159787736,
+        "Unit": "Percent"
+    }
+}

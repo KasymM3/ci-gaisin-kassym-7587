@@ -1,0 +1,22 @@
+NAME                                     STATUS   ROLES           AGE     VERSION         INTERNAL-IP     EXTERNAL-IP   OS-IMAGE                        KERNEL-VERSION                     CONTAINER-RUNTIME         CAMPUS-WORKER
+ip-10-244-11-10.ec2.internal             Ready    control-plane   3h51m   v1.34.11+k3s1   10.244.11.10    <none>        Amazon Linux 2023.12.20261204   6.1.192-240.417.amzn2023.aarch64   containerd://2.2.7-k3s1   
+ip-10-244-11-200.ec2.internal-e4b0b3da   Ready    <none>          3h50m   v1.34.11+k3s1   10.244.11.200   <none>        Amazon Linux 2023.12.20261204   6.1.192-240.417.amzn2023.aarch64   containerd://2.2.7-k3s1   true
+ip-10-244-12-254.ec2.internal-058d7e90   Ready    <none>          3h50m   v1.34.11+k3s1   10.244.12.254   <none>        Amazon Linux 2023.12.20261204   6.1.192-240.417.amzn2023.aarch64   containerd://2.2.7-k3s1   true
+ci-gaisin-kassym-7587   deployment.apps/podcast-app              2/2     2            2           3h48m
+kube-system             deployment.apps/metrics-server           1/1     1            1           3h51m
+ci-gaisin-kassym-7587   pod/podcast-app-644b86475b-dhnvl              1/1     Running     0          79m
+ci-gaisin-kassym-7587   pod/podcast-app-644b86475b-tgztp              1/1     Running     0          79m
+kube-system             pod/metrics-server-74c8c4d68b-9wrmd           1/1     Running     0          3h51m
+ci-gaisin-kassym-7587   horizontalpodautoscaler.autoscaling/podcast-app   Deployment/podcast-app   cpu: 4%/60%   2         6         2          3h48m
+NAME                                     CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+ip-10-244-11-10.ec2.internal             61m          3%       1004Mi          54%         
+ip-10-244-11-200.ec2.internal-e4b0b3da   10m          0%       668Mi           36%         
+ip-10-244-12-254.ec2.internal-058d7e90   11m          0%       659Mi           35%         
+NAMESPACE               NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                      AGE
+ci-gaisin-kassym-7587   campus-metrics   ClusterIP   None            <none>        8000/TCP                     3h48m
+ci-gaisin-kassym-7587   podcast-app      ClusterIP   10.43.116.177   <none>        80/TCP                       3h48m
+default                 kubernetes       ClusterIP   10.43.0.1       <none>        443/TCP                      3h52m
+kube-system             kube-dns         ClusterIP   10.43.0.10      <none>        53/UDP,53/TCP,9153/TCP       3h51m
+kube-system             metrics-server   ClusterIP   10.43.206.114   <none>        443/TCP                      3h51m
+kube-system             traefik          NodePort    10.43.55.114    <none>        80:30080/TCP,443:31056/TCP   3h51m
+

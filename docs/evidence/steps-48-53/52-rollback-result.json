@@ -1,0 +1,51 @@
+{
+  "staging_previous_release": "configmap/podcast-app patched\ndeployment.apps/podcast-app image updated\nWaiting for deployment \"podcast-app\" rollout to finish: 0 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 old replicas are pending termination...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 old replicas are pending termination...\ndeployment \"podcast-app\" successfully rolled out\n",
+  "before_rollback": {
+    "deployed": {
+      "revision": 8,
+      "image": "240704557651.dkr.ecr.us-east-1.amazonaws.com/ci-gaisin-kassym-7587-app@sha256:f0c4b9a9e567aeed539f07f4b08a046209a75bce221b99856ab9f1b9cfac3f04",
+      "init_image": "240704557651.dkr.ecr.us-east-1.amazonaws.com/ci-gaisin-kassym-7587-app@sha256:f0c4b9a9e567aeed539f07f4b08a046209a75bce221b99856ab9f1b9cfac3f04",
+      "sha": "2dafeb78361f46711758b04777c1617b76a2544e",
+      "version": "2dafeb78361f"
+    },
+    "https_info": {
+      "app": "Podcast episodes",
+      "owner": "KasymM3",
+      "version": "2dafeb78361f",
+      "git_sha": "2dafeb78361f46711758b04777c1617b76a2544e",
+      "hostname": "podcast-app-58586bc8f8-m22nh",
+      "db_engine": "postgresql",
+      "storage_backend": "s3",
+      "analytics": false
+    }
+  },
+  "rolling_update_output": "configmap/podcast-app patched\ndeployment.apps/podcast-app image updated\nWaiting for deployment \"podcast-app\" rollout to finish: 0 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 old replicas are pending termination...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 old replicas are pending termination...\ndeployment \"podcast-app\" successfully rolled out\n",
+  "rolling_update_http": {
+    "total": 43,
+    "http_200": 43
+  },
+  "rollback_output": "configmap/podcast-app patched\ndeployment.apps/podcast-app rolled back\nWaiting for deployment \"podcast-app\" rollout to finish: 0 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 old replicas are pending termination...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 old replicas are pending termination...\ndeployment \"podcast-app\" successfully rolled out\n",
+  "after_rollback": {
+    "deployed": {
+      "revision": 9,
+      "image": "240704557651.dkr.ecr.us-east-1.amazonaws.com/ci-gaisin-kassym-7587-app@sha256:1d18ad750417098d3814fdeaae397afee927765308d0d33570eb762dde307dad",
+      "init_image": "240704557651.dkr.ecr.us-east-1.amazonaws.com/ci-gaisin-kassym-7587-app@sha256:1d18ad750417098d3814fdeaae397afee927765308d0d33570eb762dde307dad",
+      "sha": "a732363606270ba45977d4aea82c3b804d23b55c",
+      "version": "a73236360627"
+    },
+    "https_info": {
+      "app": "Podcast episodes",
+      "owner": "KasymM3",
+      "version": "a73236360627",
+      "git_sha": "a732363606270ba45977d4aea82c3b804d23b55c",
+      "hostname": "podcast-app-648478fd6b-pjltb",
+      "db_engine": "postgresql",
+      "storage_backend": "s3",
+      "analytics": false
+    }
+  },
+  "rollback_http": {
+    "total": 42,
+    "http_200": 42
+  }
+}

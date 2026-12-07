@@ -1,0 +1,12 @@
+Instance: i-0be9d657adebf8ac4
+Command: b0d95cfd-12a6-421d-ad80-2cffca0bb6df
+Status: Success
+
+GET https://ci-gaisin-kassym-7587-alb-2138921176.us-east-1.elb.amazonaws.com/readyz
+{"ready":true,"checks":{"db":true,"storage":true}}
+HTTP 200 · TLS verification 0
+
+GET https://ci-gaisin-kassym-7587-alb-2138921176.us-east-1.elb.amazonaws.com/info
+{"app":"Podcast episodes","owner":"KasymM3","version":"a4f8164292b4","git_sha":"a4f8164292b49363d4ebce64a19cbf3194b1f578","hostname":"podcast-app-744476cbf6-xptd5","db_engine":"postgresql","storage_backend":"s3","analytics":false}
+HTTP 200 · TLS verification 0
+

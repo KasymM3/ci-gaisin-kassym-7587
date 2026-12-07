@@ -1,0 +1,18 @@
+Instance: i-0be9d657adebf8ac4
+Command: db6257e1-e01a-4931-bbe2-5ab6d1cb252b
+Status: Success
+
+NAME                                     STATUS   ROLES           AGE     VERSION         INTERNAL-IP     EXTERNAL-IP   OS-IMAGE                        KERNEL-VERSION                     CONTAINER-RUNTIME         ZONE
+ip-10-244-11-10.ec2.internal             Ready    control-plane   6m34s   v1.34.11+k3s1   10.244.11.10    <none>        Amazon Linux 2023.12.20261204   6.1.192-240.417.amzn2023.aarch64   containerd://2.2.7-k3s1   us-east-1a
+ip-10-244-11-200.ec2.internal-e4b0b3da   Ready    <none>          5m10s   v1.34.11+k3s1   10.244.11.200   <none>        Amazon Linux 2023.12.20261204   6.1.192-240.417.amzn2023.aarch64   containerd://2.2.7-k3s1   us-east-1a
+ip-10-244-12-254.ec2.internal-058d7e90   Ready    <none>          5m7s    v1.34.11+k3s1   10.244.12.254   <none>        Amazon Linux 2023.12.20261204   6.1.192-240.417.amzn2023.aarch64   containerd://2.2.7-k3s1   us-east-1b
+NAME      TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)                      AGE
+traefik   NodePort   10.43.55.114   <none>        80:30080/TCP,443:31056/TCP   6m1s
+Encryption Status: Enabled
+Current Rotation Stage: start
+Server Encryption Hashes: All hashes match
+
+Active  Key Type  Name
+------  --------  ----
+ *      AES-CBC   aescbckey
+

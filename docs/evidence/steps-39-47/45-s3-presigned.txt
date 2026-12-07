@@ -1,0 +1,16 @@
+start_utc: 2026-12-06T17:18:42.278822+00:00
+create_episode_HTTP: 201
+item_id: 83
+upload_HTTP: 200
+s3_head_object: {'key': '<redacted>', 'content_length': 1644, 'encryption': 'AES256'}
+download_redirect_HTTP: 307
+signed_url_ttl_seconds: 300
+s3_before_expiry_HTTP: 200
+download_sha256: c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908
+signed_url_expires_utc: 2026-12-06T17:23:37+00:00
+initial_s3_response_utc: 2026-12-06T17:18:40+00:00
+same_url_after_expiry_HTTP: 403
+expired_s3_response_date: Sun, 06 Dec 2026 17:23:49 GMT
+s3_error: Request has expired
+cleanup_episode_HTTP: 204
+cleanup_exact_s3_version: deleted

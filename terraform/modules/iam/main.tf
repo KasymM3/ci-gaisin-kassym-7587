@@ -53,7 +53,10 @@ locals {
       }
     ]
   }
-  db_log_group = "arn:${local.partition}:logs:${var.region}:${local.account_id}:log-group:/aws/${var.prefix}/db"
+  db_log_group = "arn:${local.partition}:logs:${var.region}:${local.account_id}:log-group:/${var.prefix}/postgresql"
+
+  app_log_group      = "arn:${local.partition}:logs:${var.region}:${local.account_id}:log-group:/${var.prefix}/app"
+  log_stream_actions = ["logs:CreateLogStream", "logs:PutLogEvents"]
 
   # Keep primary credentials restricted to the primary EC2 even though both DBs use one profile.
   db_primary_restrictions = [
@@ -69,7 +72,18 @@ locals {
   ]
 
   ec2_workload_statements = {
-    k3s-agent = concat(local.ecr_pull_statements, local.s3_statements.attachments)
+    k3s-agent = concat(local.ecr_pull_statements, local.s3_statements.attachments, [
+      {
+        Effect   = "Allow"
+        Action   = local.log_stream_actions
+        Resource = "${local.app_log_group}:log-stream:*"
+      },
+      {
+        Effect   = "Allow"
+        Action   = "logs:DescribeLogStreams"
+        Resource = local.app_log_group
+      }
+    ])
     k3s-server = concat(local.ecr_pull_statements, local.s3_statements.attachments, [
       { Effect = "Allow", Action = "ssm:PutParameter", Resource = local.join_token_arn }
     ])
@@ -82,12 +96,12 @@ locals {
       },
       {
         Effect   = "Allow"
-        Action   = ["logs:CreateLogGroup", "logs:DescribeLogStreams"]
+        Action   = ["logs:DescribeLogStreams"]
         Resource = local.db_log_group
       },
       {
         Effect   = "Allow"
-        Action   = ["logs:CreateLogStream", "logs:PutLogEvents"]
+        Action   = local.log_stream_actions
         Resource = "${local.db_log_group}:log-stream:*"
       }
     ])

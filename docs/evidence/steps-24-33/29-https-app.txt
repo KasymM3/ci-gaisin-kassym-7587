@@ -1,0 +1,27 @@
+$ openssl x509 -in docs/evidence/steps-24-33/32-alb-public-certificate.crt -noout -subject -issuer -dates -fingerprint -sha256 -ext subjectAltName
+subject=CN=ci-gaisin-kassym-7587-alb-2138921176.us-east-1.elb.amazonaws.com
+issuer=CN=ci-gaisin-kassym-7587-alb-2138921176.us-east-1.elb.amazonaws.com
+notBefore=Dec  6 13:17:49 2026 GMT
+notAfter=Mar  6 13:17:49 2027 GMT
+sha256 Fingerprint=9E:E2:AA:FB:6D:E8:B6:B9:08:3D:34:E8:EF:ED:86:AA:99:44:41:30:C0:E6:55:24:79:FA:5C:EE:E2:FA:E2:E8
+X509v3 Subject Alternative Name: 
+    DNS:ci-gaisin-kassym-7587-alb-2138921176.us-east-1.elb.amazonaws.com
+
+$ curl -fsSI --max-time 15 http://ci-gaisin-kassym-7587-alb-2138921176.us-east-1.elb.amazonaws.com/readyz
+HTTP/1.1 301 Moved Permanently
+Server: awselb/2.0
+Date: Sun, 06 Dec 2026 13:28:12 GMT
+Content-Type: text/html
+Content-Length: 134
+Connection: keep-alive
+Location: https://ci-gaisin-kassym-7587-alb-2138921176.us-east-1.elb.amazonaws.com:443/readyz
+
+
+$ curl -fsS --max-time 15 --cacert docs/evidence/steps-24-33/32-alb-public-certificate.crt https://ci-gaisin-kassym-7587-alb-2138921176.us-east-1.elb.amazonaws.com/readyz
+{"ready":true,"checks":{"db":true,"storage":true}}
+$ curl -fsS --max-time 15 --cacert docs/evidence/steps-24-33/32-alb-public-certificate.crt https://ci-gaisin-kassym-7587-alb-2138921176.us-east-1.elb.amazonaws.com/info
+{"app":"Podcast episodes","owner":"KasymM3","version":"a4f8164292b4","git_sha":"a4f8164292b49363d4ebce64a19cbf3194b1f578","hostname":"podcast-app-744476cbf6-xptd5","db_engine":"postgresql","storage_backend":"s3","analytics":false}
+$ curl -fsS --max-time 15 --cacert docs/evidence/steps-24-33/32-alb-public-certificate.crt https://ci-gaisin-kassym-7587-alb-2138921176.us-east-1.elb.amazonaws.com/
+<!doctype html><title>Podcast episodes</title><h1>Podcast episodes</h1><p>Owner: <b>KasymM3</b></p><p>Version a4f8164292b4 · served by podcast-app-744476cbf6-xptd5</p>
+$ curl -fsS --max-time 15 --cacert docs/evidence/steps-24-33/32-alb-public-certificate.crt https://ci-gaisin-kassym-7587-alb-2138921176.us-east-1.elb.amazonaws.com/api/items
+[]

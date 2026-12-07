@@ -1,0 +1,13 @@
+SSM command: 6bee96d7-5064-4fb8-859f-2fba2cdca0cb
+i-0be9d657adebf8ac4 Success 0
+deployment.apps/podcast-app condition met
+NAME                           READY   STATUS    RESTARTS      AGE    IP          NODE                                     NOMINATED NODE   READINESS GATES
+podcast-app-644b86475b-dhnvl   1/1     Running   2 (13m ago)   100m   10.42.2.5   ip-10-244-12-254.ec2.internal-058d7e90   <none>           <none>
+podcast-app-644b86475b-tgztp   1/1     Running   0             101m   10.42.1.5   ip-10-244-11-200.ec2.internal-e4b0b3da   <none>           <none>
+delete_utc=2026-12-06T17:35:10Z victim=podcast-app-644b86475b-dhnvl ready_before=2
+pod "podcast-app-644b86475b-dhnvl" deleted from ci-gaisin-kassym-7587 namespace
+new_ready_utc=2026-12-06T17:35:24Z replacement=podcast-app-644b86475b-rg6cv seconds=14
+NAME                           READY   STATUS    RESTARTS   AGE    IP          NODE                                     NOMINATED NODE   READINESS GATES
+podcast-app-644b86475b-rg6cv   1/1     Running   0          14s    10.42.3.3   ip-10-244-12-207.ec2.internal-37b91b3c   <none>           <none>
+podcast-app-644b86475b-tgztp   1/1     Running   0          101m   10.42.1.5   ip-10-244-11-200.ec2.internal-e4b0b3da   <none>           <none>
+HTTP statuses across the pod-replacement test: {'200': 43}

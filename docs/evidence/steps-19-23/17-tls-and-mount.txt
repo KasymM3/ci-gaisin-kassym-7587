@@ -1,0 +1,18 @@
+{
+  "CommandId": "ecb00245-22a6-46eb-93b2-76a3a5bccd18",
+  "InstanceId": "i-0c838f08f23cad337",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-06T12:19:52.294Z",
+  "ExecutionEndDateTime": "2026-12-06T12:19:52.294Z"
+}
+
+UTC 2026-12-06 12:19:52
+UUID=0e6b8667-6e50-40fb-a111-7daad2edaeb2 /var/lib/pgsql/campus-data xfs defaults,nofail 0 2
+enabled
+enabled
+ client_addr  |   state   | ssl | tls_version 
+--------------+-----------+-----+-------------
+ 10.244.22.10 | streaming | t   | TLSv1.3
+(1 row)
+

@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-12-07T06:11:56+00:00",
+  "app": [
+    200,
+    {
+      "ready": true,
+      "checks": {
+        "db": true,
+        "storage": true
+      }
+    }
+  ],
+  "release": {
+    "revision": 10,
+    "image": "240704557651.dkr.ecr.us-east-1.amazonaws.com/ci-gaisin-kassym-7587-app@sha256:f0c4b9a9e567aeed539f07f4b08a046209a75bce221b99856ab9f1b9cfac3f04",
+    "init_image": "240704557651.dkr.ecr.us-east-1.amazonaws.com/ci-gaisin-kassym-7587-app@sha256:f0c4b9a9e567aeed539f07f4b08a046209a75bce221b99856ab9f1b9cfac3f04",
+    "sha": "2dafeb78361f46711758b04777c1617b76a2544e",
+    "version": "2dafeb78361f"
+  },
+  "group": {
+    "min": 2,
+    "desired": 2,
+    "max": 4,
+    "suspended_processes": []
+  },
+  "workers": {
+    "i-048f98adbef733dbb": {
+      "node": "ip-10-244-11-200.ec2.internal-e4b0b3da",
+      "zone": "us-east-1a",
+      "ready": true,
+      "unschedulable": false
+    },
+    "i-04e52b963d9b37cee": {
+      "node": "ip-10-244-12-247.ec2.internal-1d313030",
+      "zone": "us-east-1b",
+      "ready": true,
+      "unschedulable": false
+    }
+  },
+  "targets": {
+    "i-048f98adbef733dbb": "healthy",
+    "i-04e52b963d9b37cee": "healthy"
+  },
+  "postgres_primary": "f",
+  "postgres_replica": "t\n10.244.21.10|streaming",
+  "backup": "active\nactive\nNEXT                        LEFT          LAST                        PASSED    UNIT                ACTIVATES\nMon 2026-12-07 08:00:00 UTC 1h 48min left Mon 2026-12-07 06:00:04 UTC 11min ago campus-backup.timer campus-backup.service\n\n1 timers listed.\n",
+  "replica_service": "active\n",
+  "kubectl": "postgresql+psycopg://app_rw:${DB_PASSWORD}@10.244.21.10:5432/campus?sslmode=require\ndeployment \"podcast-app\" successfully rolled out\nNAME                 READY   UP-TO-DATE   AVAILABLE   AGE\ngrafana              1/1     1            1           12h\nkube-state-metrics   1/1     1            1           12h\nprometheus           1/1     1            1           12h\n",
+  "cpu_alarm": "OK"
+}

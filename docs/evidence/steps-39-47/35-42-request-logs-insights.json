@@ -1,0 +1,45 @@
+{
+    "queryLanguage": "CWLI",
+    "results": [
+        [
+            {
+                "field": "@timestamp",
+                "value": "2026-12-06 17:25:53.362"
+            },
+            {
+                "field": "request_id",
+                "value": "podcast-demo-20261206T172600"
+            },
+            {
+                "field": "method",
+                "value": "GET"
+            },
+            {
+                "field": "path",
+                "value": "/api/items"
+            },
+            {
+                "field": "status",
+                "value": "200"
+            },
+            {
+                "field": "duration_ms",
+                "value": "22.1"
+            },
+            {
+                "field": "@ptr",
+                "value": "hotstore:MjQwNzA0NTU3NjUxOi9jaS1nYWlzaW4ta2Fzc3ltLTc1ODcvYXBwHzE3OTY1Nzc5NTMfMTc5NjU3Nzk1MzQ0OR85MDc5MzMzMjA0MjY0Mjk0OTgxHzMyOR8xNzk2NTc3OTUzMzYy"
+            }
+        ]
+    ],
+    "statistics": {
+        "recordsMatched": 1.0,
+        "recordsScanned": 7456.0,
+        "estimatedRecordsSkipped": 45222.0,
+        "bytesScanned": 2121187.0,
+        "estimatedBytesSkipped": 13076436.0,
+        "logGroupsScanned": 1.0,
+        "resultCount": 1.0
+    },
+    "status": "Complete"
+}

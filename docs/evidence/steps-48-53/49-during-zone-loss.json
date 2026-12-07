@@ -1,0 +1,143 @@
+{
+  "timestamp": "2026-12-07T05:50:48+00:00",
+  "stopped_worker": "i-04e52b963d9b37cee",
+  "stopped_state": "stopped",
+  "active_worker": "i-048f98adbef733dbb",
+  "targets": {
+    "i-048f98adbef733dbb": "healthy"
+  },
+  "group": {
+    "AutoScalingGroupName": "ci-gaisin-kassym-7587-k3s-workers",
+    "AutoScalingGroupARN": "arn:aws:autoscaling:us-east-1:240704557651:autoScalingGroup:25fd19f0-a355-4b0a-8fa7-5a08a7786e3f:autoScalingGroupName/ci-gaisin-kassym-7587-k3s-workers",
+    "LaunchTemplate": {
+      "LaunchTemplateId": "lt-01099e02b415da226",
+      "LaunchTemplateName": "ci-gaisin-kassym-7587-k3s-worker",
+      "Version": "2"
+    },
+    "MinSize": 1,
+    "MaxSize": 4,
+    "DesiredCapacity": 1,
+    "DefaultCooldown": 300,
+    "AvailabilityZones": [
+      "us-east-1a",
+      "us-east-1b"
+    ],
+    "AvailabilityZoneIds": [
+      "use1-az1",
+      "use1-az2"
+    ],
+    "LoadBalancerNames": [],
+    "TargetGroupARNs": [
+      "arn:aws:elasticloadbalancing:us-east-1:240704557651:targetgroup/ci-gaisin-kassym-7587-app/e3e398530368042a"
+    ],
+    "HealthCheckType": "EC2",
+    "HealthCheckGracePeriod": 300,
+    "Instances": [
+      {
+        "InstanceId": "i-048f98adbef733dbb",
+        "InstanceType": "t4g.small",
+        "AvailabilityZone": "us-east-1a",
+        "AvailabilityZoneId": "use1-az1",
+        "LifecycleState": "InService",
+        "HealthStatus": "Healthy",
+        "LaunchTemplate": {
+          "LaunchTemplateId": "lt-01099e02b415da226",
+          "LaunchTemplateName": "ci-gaisin-kassym-7587-k3s-worker",
+          "Version": "2"
+        },
+        "ProtectedFromScaleIn": false
+      },
+      {
+        "InstanceId": "i-04e52b963d9b37cee",
+        "InstanceType": "t4g.small",
+        "AvailabilityZone": "us-east-1b",
+        "AvailabilityZoneId": "use1-az2",
+        "LifecycleState": "Standby",
+        "HealthStatus": "Healthy",
+        "LaunchTemplate": {
+          "LaunchTemplateId": "lt-01099e02b415da226",
+          "LaunchTemplateName": "ci-gaisin-kassym-7587-k3s-worker",
+          "Version": "2"
+        },
+        "ProtectedFromScaleIn": false
+      }
+    ],
+    "CreatedTime": "2026-12-06T13:21:38.833000+00:00",
+    "SuspendedProcesses": [
+      {
+        "ProcessName": "AlarmNotification",
+        "SuspensionReason": "User suspended at 2026-12-07T05:49:11Z"
+      }
+    ],
+    "VPCZoneIdentifier": "subnet-0af878dee2bcd95b8,subnet-01667750b430dfb82",
+    "EnabledMetrics": [],
+    "Tags": [
+      {
+        "ResourceId": "ci-gaisin-kassym-7587-k3s-workers",
+        "ResourceType": "auto-scaling-group",
+        "Key": "Cluster",
+        "Value": "k3s-on-autoscaled-vms",
+        "PropagateAtLaunch": true
+      },
+      {
+        "ResourceId": "ci-gaisin-kassym-7587-k3s-workers",
+        "ResourceType": "auto-scaling-group",
+        "Key": "Name",
+        "Value": "ci-gaisin-kassym-7587-k3s-worker",
+        "PropagateAtLaunch": true
+      },
+      {
+        "ResourceId": "ci-gaisin-kassym-7587-k3s-workers",
+        "ResourceType": "auto-scaling-group",
+        "Key": "Project",
+        "Value": "ci-gaisin-kassym-7587",
+        "PropagateAtLaunch": true
+      }
+    ],
+    "TerminationPolicies": [
+      "Default"
+    ],
+    "NewInstancesProtectedFromScaleIn": false,
+    "ServiceLinkedRoleARN": "arn:aws:iam::240704557651:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling",
+    "DefaultInstanceWarmup": 180,
+    "TrafficSources": [
+      {
+        "Identifier": "arn:aws:elasticloadbalancing:us-east-1:240704557651:targetgroup/ci-gaisin-kassym-7587-app/e3e398530368042a",
+        "Type": "elbv2"
+      }
+    ],
+    "AvailabilityZoneDistribution": {
+      "CapacityDistributionStrategy": "balanced-best-effort"
+    },
+    "CapacityReservationSpecification": {
+      "CapacityReservationPreference": "default"
+    },
+    "InstanceLifecyclePolicy": {
+      "RetentionTriggers": {
+        "TerminateHookAbandon": "terminate"
+      }
+    }
+  },
+  "ready": [
+    200,
+    {
+      "ready": true,
+      "checks": {
+        "db": true,
+        "storage": true
+      }
+    }
+  ],
+  "pods": [
+    {
+      "name": "podcast-app-644b86475b-rb6mx",
+      "node": "ip-10-244-11-200.ec2.internal-e4b0b3da",
+      "ready": true
+    },
+    {
+      "name": "podcast-app-644b86475b-tgztp",
+      "node": "ip-10-244-11-200.ec2.internal-e4b0b3da",
+      "ready": true
+    }
+  ]
+}

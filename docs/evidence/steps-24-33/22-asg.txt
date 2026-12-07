@@ -1,0 +1,71 @@
+Captured 2026-12-06T13:29:07.291077+00:00
+
+$ aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names ci-gaisin-kassym-7587-k3s-workers --query AutoScalingGroups[].{Name:AutoScalingGroupName,Min:MinSize,Desired:DesiredCapacity,Max:MaxSize,Zones:AvailabilityZones,Instances:Instances} --region us-east-1 --output json --no-cli-pager
+[
+    {
+        "Name": "ci-gaisin-kassym-7587-k3s-workers",
+        "Min": 2,
+        "Desired": 2,
+        "Max": 4,
+        "Zones": [
+            "us-east-1a",
+            "us-east-1b"
+        ],
+        "Instances": [
+            {
+                "InstanceId": "i-048f98adbef733dbb",
+                "InstanceType": "t4g.small",
+                "AvailabilityZone": "us-east-1a",
+                "AvailabilityZoneId": "use1-az1",
+                "LifecycleState": "InService",
+                "HealthStatus": "Healthy",
+                "LaunchTemplate": {
+                    "LaunchTemplateId": "lt-01099e02b415da226",
+                    "LaunchTemplateName": "ci-gaisin-kassym-7587-k3s-worker",
+                    "Version": "2"
+                },
+                "ProtectedFromScaleIn": false
+            },
+            {
+                "InstanceId": "i-0c42e8269eded0e06",
+                "InstanceType": "t4g.small",
+                "AvailabilityZone": "us-east-1b",
+                "AvailabilityZoneId": "use1-az2",
+                "LifecycleState": "InService",
+                "HealthStatus": "Healthy",
+                "LaunchTemplate": {
+                    "LaunchTemplateId": "lt-01099e02b415da226",
+                    "LaunchTemplateName": "ci-gaisin-kassym-7587-k3s-worker",
+                    "Version": "2"
+                },
+                "ProtectedFromScaleIn": false
+            }
+        ]
+    }
+]
+
+$ aws ec2 describe-instances --filters Name=tag:Project,Values=ci-gaisin-kassym-7587 Name=tag:Cluster,Values=k3s-on-autoscaled-vms Name=instance-state-name,Values=running --query Reservations[].Instances[].{Id:InstanceId,Type:InstanceType,Zone:Placement.AvailabilityZone,PrivateIp:PrivateIpAddress,PublicIp:PublicIpAddress} --region us-east-1 --output json --no-cli-pager
+[
+    {
+        "Id": "i-0c42e8269eded0e06",
+        "Type": "t4g.small",
+        "Zone": "us-east-1b",
+        "PrivateIp": "10.244.12.254",
+        "PublicIp": null
+    },
+    {
+        "Id": "i-0be9d657adebf8ac4",
+        "Type": "t4g.small",
+        "Zone": "us-east-1a",
+        "PrivateIp": "10.244.11.10",
+        "PublicIp": null
+    },
+    {
+        "Id": "i-048f98adbef733dbb",
+        "Type": "t4g.small",
+        "Zone": "us-east-1a",
+        "PrivateIp": "10.244.11.200",
+        "PublicIp": null
+    }
+]
+

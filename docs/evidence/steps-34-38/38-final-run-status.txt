@@ -1,0 +1,564 @@
+Refreshing run status every 8 seconds. Press Ctrl+C to quit.
+
+* main ci · 47669486815
+Triggered via push less than a minute ago
+
+JOBS
+* Security and Terraform (ID 146145019816)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  * Scan Git history with Gitleaks
+  * Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  * Audit Python dependencies
+  * Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+  * Check Terraform and deployment scripts
+  * Scan Terraform configuration with Trivy
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+* Build and scan ARM64 (ID 146145020140)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  * Build ARM64 image
+  * Block critical image findings with Trivy
+  * Save the scanned image for release
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+* Lint and tests (ID 146145020142)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  * Run python -m pip install -r requirements-dev.txt
+  * Ruff
+  * Application and password policy tests
+  * Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+Refreshing run status every 8 seconds. Press Ctrl+C to quit.
+
+* main ci · 47669486815
+Triggered via push less than a minute ago
+
+JOBS
+* Security and Terraform (ID 146145019816)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Scan Git history with Gitleaks
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  * Audit Python dependencies
+  * Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+  * Check Terraform and deployment scripts
+  * Scan Terraform configuration with Trivy
+  * Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+* Build and scan ARM64 (ID 146145020140)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  * Build ARM64 image
+  * Block critical image findings with Trivy
+  * Save the scanned image for release
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+* Lint and tests (ID 146145020142)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  * Run python -m pip install -r requirements-dev.txt
+  * Ruff
+  * Application and password policy tests
+  * Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+Refreshing run status every 8 seconds. Press Ctrl+C to quit.
+
+* main ci · 47669486815
+Triggered via push less than a minute ago
+
+JOBS
+* Security and Terraform (ID 146145019816)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Scan Git history with Gitleaks
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Audit Python dependencies
+  ✓ Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+  * Check Terraform and deployment scripts
+  * Scan Terraform configuration with Trivy
+  * Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+* Build and scan ARM64 (ID 146145020140)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  * Build ARM64 image
+  * Block critical image findings with Trivy
+  * Save the scanned image for release
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+✓ Lint and tests in 20s (ID 146145020142)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Run python -m pip install -r requirements-dev.txt
+  ✓ Ruff
+  ✓ Application and password policy tests
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+Refreshing run status every 8 seconds. Press Ctrl+C to quit.
+
+* main ci · 47669486815
+Triggered via push less than a minute ago
+
+JOBS
+* Security and Terraform (ID 146145019816)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Scan Git history with Gitleaks
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Audit Python dependencies
+  ✓ Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+  * Check Terraform and deployment scripts
+  * Scan Terraform configuration with Trivy
+  * Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+* Build and scan ARM64 (ID 146145020140)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Build ARM64 image
+  * Block critical image findings with Trivy
+  * Save the scanned image for release
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+✓ Lint and tests in 20s (ID 146145020142)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Run python -m pip install -r requirements-dev.txt
+  ✓ Ruff
+  ✓ Application and password policy tests
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+Refreshing run status every 8 seconds. Press Ctrl+C to quit.
+
+* main ci · 47669486815
+Triggered via push less than a minute ago
+
+JOBS
+* Security and Terraform (ID 146145019816)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Scan Git history with Gitleaks
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Audit Python dependencies
+  ✓ Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+  ✓ Check Terraform and deployment scripts
+  ✓ Scan Terraform configuration with Trivy
+  * Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+* Build and scan ARM64 (ID 146145020140)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Build ARM64 image
+  ✓ Block critical image findings with Trivy
+  * Save the scanned image for release
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+✓ Lint and tests in 20s (ID 146145020142)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Run python -m pip install -r requirements-dev.txt
+  ✓ Ruff
+  ✓ Application and password policy tests
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+Refreshing run status every 8 seconds. Press Ctrl+C to quit.
+
+* main ci · 47669486815
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Security and Terraform in 50s (ID 146145019816)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Scan Git history with Gitleaks
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Audit Python dependencies
+  ✓ Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+  ✓ Check Terraform and deployment scripts
+  ✓ Scan Terraform configuration with Trivy
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Build and scan ARM64 in 51s (ID 146145020140)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Build ARM64 image
+  ✓ Block critical image findings with Trivy
+  ✓ Save the scanned image for release
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Lint and tests in 20s (ID 146145020142)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Run python -m pip install -r requirements-dev.txt
+  ✓ Ruff
+  ✓ Application and password policy tests
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+* Publish and deploy (ID 146145321116)
+  * Set up job
+Refreshing run status every 8 seconds. Press Ctrl+C to quit.
+
+* main ci · 47669486815
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Security and Terraform in 50s (ID 146145019816)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Scan Git history with Gitleaks
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Audit Python dependencies
+  ✓ Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+  ✓ Check Terraform and deployment scripts
+  ✓ Scan Terraform configuration with Trivy
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Build and scan ARM64 in 51s (ID 146145020140)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Build ARM64 image
+  ✓ Block critical image findings with Trivy
+  ✓ Save the scanned image for release
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Lint and tests in 20s (ID 146145020142)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Run python -m pip install -r requirements-dev.txt
+  ✓ Ruff
+  ✓ Application and password policy tests
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+* Publish and deploy (ID 146145321116)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+  ✓ Assume the deploy role with OIDC
+  * Push the scanned image to ECR
+  * Deploy and verify through SSM
+  * Post Assume the deploy role with OIDC
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+Refreshing run status every 8 seconds. Press Ctrl+C to quit.
+
+* main ci · 47669486815
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Security and Terraform in 50s (ID 146145019816)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Scan Git history with Gitleaks
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Audit Python dependencies
+  ✓ Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+  ✓ Check Terraform and deployment scripts
+  ✓ Scan Terraform configuration with Trivy
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Build and scan ARM64 in 51s (ID 146145020140)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Build ARM64 image
+  ✓ Block critical image findings with Trivy
+  ✓ Save the scanned image for release
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Lint and tests in 20s (ID 146145020142)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Run python -m pip install -r requirements-dev.txt
+  ✓ Ruff
+  ✓ Application and password policy tests
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+* Publish and deploy (ID 146145321116)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+  ✓ Assume the deploy role with OIDC
+  * Push the scanned image to ECR
+  * Deploy and verify through SSM
+  * Post Assume the deploy role with OIDC
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+Refreshing run status every 8 seconds. Press Ctrl+C to quit.
+
+* main ci · 47669486815
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Security and Terraform in 50s (ID 146145019816)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Scan Git history with Gitleaks
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Audit Python dependencies
+  ✓ Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+  ✓ Check Terraform and deployment scripts
+  ✓ Scan Terraform configuration with Trivy
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Build and scan ARM64 in 51s (ID 146145020140)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Build ARM64 image
+  ✓ Block critical image findings with Trivy
+  ✓ Save the scanned image for release
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Lint and tests in 20s (ID 146145020142)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Run python -m pip install -r requirements-dev.txt
+  ✓ Ruff
+  ✓ Application and password policy tests
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+* Publish and deploy (ID 146145321116)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+  ✓ Assume the deploy role with OIDC
+  ✓ Push the scanned image to ECR
+  * Deploy and verify through SSM
+  * Post Assume the deploy role with OIDC
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+Refreshing run status every 8 seconds. Press Ctrl+C to quit.
+
+* main ci · 47669486815
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Security and Terraform in 50s (ID 146145019816)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Scan Git history with Gitleaks
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Audit Python dependencies
+  ✓ Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+  ✓ Check Terraform and deployment scripts
+  ✓ Scan Terraform configuration with Trivy
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Build and scan ARM64 in 51s (ID 146145020140)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Build ARM64 image
+  ✓ Block critical image findings with Trivy
+  ✓ Save the scanned image for release
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Lint and tests in 20s (ID 146145020142)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Run python -m pip install -r requirements-dev.txt
+  ✓ Ruff
+  ✓ Application and password policy tests
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+* Publish and deploy (ID 146145321116)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+  ✓ Assume the deploy role with OIDC
+  ✓ Push the scanned image to ECR
+  * Deploy and verify through SSM
+  * Post Assume the deploy role with OIDC
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+Refreshing run status every 8 seconds. Press Ctrl+C to quit.
+
+* main ci · 47669486815
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Security and Terraform in 50s (ID 146145019816)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Scan Git history with Gitleaks
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Audit Python dependencies
+  ✓ Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+  ✓ Check Terraform and deployment scripts
+  ✓ Scan Terraform configuration with Trivy
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Build and scan ARM64 in 51s (ID 146145020140)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Build ARM64 image
+  ✓ Block critical image findings with Trivy
+  ✓ Save the scanned image for release
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Lint and tests in 20s (ID 146145020142)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Run python -m pip install -r requirements-dev.txt
+  ✓ Ruff
+  ✓ Application and password policy tests
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+* Publish and deploy (ID 146145321116)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+  ✓ Assume the deploy role with OIDC
+  ✓ Push the scanned image to ECR
+  * Deploy and verify through SSM
+  * Post Assume the deploy role with OIDC
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+Refreshing run status every 8 seconds. Press Ctrl+C to quit.
+
+* main ci · 47669486815
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Security and Terraform in 50s (ID 146145019816)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Scan Git history with Gitleaks
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Audit Python dependencies
+  ✓ Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+  ✓ Check Terraform and deployment scripts
+  ✓ Scan Terraform configuration with Trivy
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Build and scan ARM64 in 51s (ID 146145020140)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Build ARM64 image
+  ✓ Block critical image findings with Trivy
+  ✓ Save the scanned image for release
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Lint and tests in 20s (ID 146145020142)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Run python -m pip install -r requirements-dev.txt
+  ✓ Ruff
+  ✓ Application and password policy tests
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+* Publish and deploy (ID 146145321116)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+  ✓ Assume the deploy role with OIDC
+  ✓ Push the scanned image to ECR
+  * Deploy and verify through SSM
+  * Post Assume the deploy role with OIDC
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+Refreshing run status every 8 seconds. Press Ctrl+C to quit.
+
+* main ci · 47669486815
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Security and Terraform in 50s (ID 146145019816)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Scan Git history with Gitleaks
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Audit Python dependencies
+  ✓ Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+  ✓ Check Terraform and deployment scripts
+  ✓ Scan Terraform configuration with Trivy
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Build and scan ARM64 in 51s (ID 146145020140)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Build ARM64 image
+  ✓ Block critical image findings with Trivy
+  ✓ Save the scanned image for release
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Lint and tests in 20s (ID 146145020142)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Run python -m pip install -r requirements-dev.txt
+  ✓ Ruff
+  ✓ Application and password policy tests
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+* Publish and deploy (ID 146145321116)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+  ✓ Assume the deploy role with OIDC
+  ✓ Push the scanned image to ECR
+  * Deploy and verify through SSM
+  * Post Assume the deploy role with OIDC
+  * Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+✓ main ci · 47669486815
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Security and Terraform in 50s (ID 146145019816)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Scan Git history with Gitleaks
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Audit Python dependencies
+  ✓ Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+  ✓ Check Terraform and deployment scripts
+  ✓ Scan Terraform configuration with Trivy
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Build and scan ARM64 in 51s (ID 146145020140)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Build ARM64 image
+  ✓ Block critical image findings with Trivy
+  ✓ Save the scanned image for release
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Lint and tests in 20s (ID 146145020142)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Run python -m pip install -r requirements-dev.txt
+  ✓ Ruff
+  ✓ Application and password policy tests
+  ✓ Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job
+✓ Publish and deploy in 1m11s (ID 146145321116)
+  ✓ Set up job
+  ✓ Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Run actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+  ✓ Assume the deploy role with OIDC
+  ✓ Push the scanned image to ECR
+  ✓ Deploy and verify through SSM
+  ✓ Post Assume the deploy role with OIDC
+  ✓ Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  ✓ Complete job

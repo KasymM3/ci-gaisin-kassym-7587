@@ -1,0 +1,19 @@
+SSM command: bb1f4dfb-a4b7-4515-9269-d9da0c3ff84b
+i-0be9d657adebf8ac4 Success 0
+('2026-12-06T17:14:50Z', '2026-12-06T17:14:50Z', 'SuccessfulRescale', 'New size: 4; reason: cpu resource utilization (percentage of request) above target', 1)
+('2026-12-06T17:15:05Z', '2026-12-06T17:15:05Z', 'SuccessfulRescale', 'New size: 5; reason: cpu resource utilization (percentage of request) above target', 1)
+('2026-12-06T17:15:35Z', '2026-12-06T17:15:35Z', 'SuccessfulRescale', 'New size: 6; reason: cpu resource utilization (percentage of request) above target', 1)
+('2026-12-06T17:31:21Z', '2026-12-06T17:31:21Z', 'SuccessfulRescale', 'New size: 5; reason: All metrics below target', 1)
+('2026-12-06T17:33:36Z', '2026-12-06T17:33:36Z', 'SuccessfulRescale', 'New size: 4; reason: All metrics below target', 1)
+('2026-12-06T17:33:51Z', '2026-12-06T17:33:51Z', 'SuccessfulRescale', 'New size: 3; reason: All metrics below target', 1)
+('2026-12-06T17:34:06Z', '2026-12-06T17:34:06Z', 'SuccessfulRescale', 'New size: 2; reason: All metrics below target', 1)
+NAME                                              REFERENCE                TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/podcast-app   Deployment/podcast-app   cpu: 6%/60%   2         6         2          4h10m
+
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                                                                                                           SELECTOR
+deployment.apps/podcast-app   2/2     2            2           4h10m   app          240704557651.dkr.ecr.us-east-1.amazonaws.com/ci-gaisin-kassym-7587-app@sha256:f0c4b9a9e567aeed539f07f4b08a046209a75bce221b99856ab9f1b9cfac3f04   app=podcast-app
+
+NAME                               READY   STATUS    RESTARTS   AGE    IP          NODE                                     NOMINATED NODE   READINESS GATES
+pod/podcast-app-644b86475b-rg6cv   1/1     Running   0          48s    10.42.3.3   ip-10-244-12-207.ec2.internal-37b91b3c   <none>           <none>
+pod/podcast-app-644b86475b-tgztp   1/1     Running   0          101m   10.42.1.5   ip-10-244-11-200.ec2.internal-e4b0b3da   <none>           <none>
+Grafana JS asset: HTTP 200, 48647 bytes

@@ -1,0 +1,30 @@
+{
+  "rollout": "configmap/podcast-app patched\ndeployment.apps/podcast-app image updated\nWaiting for deployment \"podcast-app\" rollout to finish: 0 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 old replicas are pending termination...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 old replicas are pending termination...\ndeployment \"podcast-app\" successfully rolled out\n",
+  "deployed": {
+    "revision": 10,
+    "image": "240704557651.dkr.ecr.us-east-1.amazonaws.com/ci-gaisin-kassym-7587-app@sha256:f0c4b9a9e567aeed539f07f4b08a046209a75bce221b99856ab9f1b9cfac3f04",
+    "init_image": "240704557651.dkr.ecr.us-east-1.amazonaws.com/ci-gaisin-kassym-7587-app@sha256:f0c4b9a9e567aeed539f07f4b08a046209a75bce221b99856ab9f1b9cfac3f04",
+    "sha": "2dafeb78361f46711758b04777c1617b76a2544e",
+    "version": "2dafeb78361f"
+  },
+  "https_info": {
+    "app": "Podcast episodes",
+    "owner": "KasymM3",
+    "version": "2dafeb78361f",
+    "git_sha": "2dafeb78361f46711758b04777c1617b76a2544e",
+    "hostname": "podcast-app-58586bc8f8-kbssm",
+    "db_engine": "postgresql",
+    "storage_backend": "s3",
+    "analytics": false
+  },
+  "ready": [
+    200,
+    {
+      "ready": true,
+      "checks": {
+        "db": true,
+        "storage": true
+      }
+    }
+  ]
+}

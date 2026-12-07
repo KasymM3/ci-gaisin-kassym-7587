@@ -1,0 +1,10 @@
+{
+  "HTTPCode_ELB_5XX_Count": [],
+  "HTTPCode_Target_5XX_Count": [
+    {
+      "Timestamp": "2026-12-07T10:45:00+05:00",
+      "Sum": 4.0,
+      "Unit": "Count"
+    }
+  ]
+}
