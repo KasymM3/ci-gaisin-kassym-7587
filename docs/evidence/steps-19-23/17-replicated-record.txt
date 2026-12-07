@@ -1,0 +1,15 @@
+{
+  "CommandId": "682b2ea1-11c5-4147-89b0-3c64d0952f41",
+  "InstanceId": "i-0c415bdc6de83c509",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-06T12:15:04.439Z",
+  "ExecutionEndDateTime": "2026-12-06T12:15:04.439Z"
+}
+
+UTC 2026-12-06 12:15:04
+ standby |                record                | rows 
+---------+--------------------------------------+------
+ t       | css4005-replication-20261206T121211Z |    1
+(1 row)
+

@@ -1,0 +1,19 @@
+SSM command: fec492e5-6859-4dad-8627-746a91f87a77
+i-0be9d657adebf8ac4 Success 0
+deployment.apps/podcast-app condition met
+NAME                           READY   STATUS    RESTARTS        AGE   IP          NODE                                     NOMINATED NODE   READINESS GATES
+podcast-app-644b86475b-528w4   1/1     Running   5 (6m56s ago)   17m   10.42.2.7   ip-10-244-12-254.ec2.internal-058d7e90   <none>           <none>
+podcast-app-644b86475b-dhnvl   1/1     Running   2 (11m ago)     98m   10.42.2.5   ip-10-244-12-254.ec2.internal-058d7e90   <none>           <none>
+podcast-app-644b86475b-f6g4p   1/1     Running   0               17m   10.42.1.7   ip-10-244-11-200.ec2.internal-e4b0b3da   <none>           <none>
+podcast-app-644b86475b-px2rl   1/1     Running   2 (7m31s ago)   18m   10.42.2.6   ip-10-244-12-254.ec2.internal-058d7e90   <none>           <none>
+podcast-app-644b86475b-tgztp   1/1     Running   0               98m   10.42.1.5   ip-10-244-11-200.ec2.internal-e4b0b3da   <none>           <none>
+delete_utc=2026-12-06T17:33:03Z victim=podcast-app-644b86475b-528w4 ready_before=5
+pod "podcast-app-644b86475b-528w4" deleted from ci-gaisin-kassym-7587 namespace
+new_ready_utc=2026-12-06T17:33:24Z replacement=podcast-app-644b86475b-n6hzj seconds=21
+NAME                           READY   STATUS    RESTARTS        AGE   IP          NODE                                     NOMINATED NODE   READINESS GATES
+podcast-app-644b86475b-dhnvl   1/1     Running   2 (12m ago)     99m   10.42.2.5   ip-10-244-12-254.ec2.internal-058d7e90   <none>           <none>
+podcast-app-644b86475b-f6g4p   1/1     Running   0               18m   10.42.1.7   ip-10-244-11-200.ec2.internal-e4b0b3da   <none>           <none>
+podcast-app-644b86475b-n6hzj   1/1     Running   0               22s   10.42.3.2   ip-10-244-12-207.ec2.internal-37b91b3c   <none>           <none>
+podcast-app-644b86475b-px2rl   1/1     Running   2 (7m53s ago)   18m   10.42.2.6   ip-10-244-12-254.ec2.internal-058d7e90   <none>           <none>
+podcast-app-644b86475b-tgztp   1/1     Running   0               99m   10.42.1.5   ip-10-244-11-200.ec2.internal-e4b0b3da   <none>           <none>
+HTTP statuses across the pod-replacement test: {'200': 163, '000': 1}

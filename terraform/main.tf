@@ -122,13 +122,17 @@ module "database" {
 }
 
 module "monitoring" {
-  source             = "./modules/monitoring"
-  prefix             = local.prefix
-  worker_asg         = module.cluster.worker_asg
-  lb_arn_suffix      = module.loadbalancer.lb_arn_suffix
-  target_arn_suffix  = module.loadbalancer.target_arn_suffix
-  alert_cpu_pct      = var.alert_cpu_pct
-  alert_5xx_per_min  = var.alert_5xx_per_min
-  monthly_budget_usd = var.monthly_budget_usd
-  notification_email = var.notification_email
+  source                        = "./modules/monitoring"
+  prefix                        = local.prefix
+  region                        = var.region
+  database_instance_ids         = module.database.instance_ids
+  database_hosts                = module.database.hosts
+  kubernetes_server_instance_id = module.cluster.server_instance_id
+  worker_asg                    = module.cluster.worker_asg
+  lb_arn_suffix                 = module.loadbalancer.lb_arn_suffix
+  target_arn_suffix             = module.loadbalancer.target_arn_suffix
+  alert_cpu_pct                 = var.alert_cpu_pct
+  alert_5xx_per_min             = var.alert_5xx_per_min
+  monthly_budget_usd            = var.monthly_budget_usd
+  notification_email            = var.notification_email
 }

@@ -1,0 +1,13 @@
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                                                                                           SELECTOR
+deployment.apps/podcast-app   2/2     2            2           16h   app          240704557651.dkr.ecr.us-east-1.amazonaws.com/ci-gaisin-kassym-7587-app@sha256:f0c4b9a9e567aeed539f07f4b08a046209a75bce221b99856ab9f1b9cfac3f04   app=podcast-app
+
+NAME                               READY   STATUS    RESTARTS   AGE   IP          NODE                                     NOMINATED NODE   READINESS GATES
+pod/podcast-app-644b86475b-cwjq7   1/1     Running   0          33s   10.42.5.2   ip-10-244-12-247.ec2.internal-1d313030   <none>           <none>
+pod/podcast-app-644b86475b-tgztp   1/1     Running   0          13h   10.42.1.5   ip-10-244-11-200.ec2.internal-e4b0b3da   <none>           <none>
+
+NAME                                              REFERENCE                TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/podcast-app   Deployment/podcast-app   cpu: 3%/60%   2         6         2          16h
+NAME                                     STATUS   ROLES           AGE     VERSION         ZONE
+ip-10-244-11-10.ec2.internal             Ready    control-plane   16h     v1.34.11+k3s1   us-east-1a
+ip-10-244-11-200.ec2.internal-e4b0b3da   Ready    <none>          16h     v1.34.11+k3s1   us-east-1a
+ip-10-244-12-247.ec2.internal-1d313030   Ready    <none>          2m50s   v1.34.11+k3s1   us-east-1b

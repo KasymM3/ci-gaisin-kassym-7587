@@ -1,0 +1,18 @@
+global:
+  scrape_interval: 20s
+  scrape_timeout: 8s
+scrape_configs:
+  - job_name: podcast-app
+    dns_sd_configs:
+      - names: ["campus-metrics.@PROJECT@.svc.cluster.local"]
+        type: A
+        port: 8000
+  - job_name: kube-state-metrics
+    static_configs:
+      - targets: ["kube-state-metrics:8080"]
+  - job_name: postgresql
+    static_configs:
+      - targets: ["@DB_PRIMARY@:9187"]
+        labels: {role: primary}
+      - targets: ["@DB_REPLICA@:9187"]
+        labels: {role: replica}

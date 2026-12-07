@@ -1,0 +1,13 @@
+Security and Terraform	Scan Terraform configuration with Trivy	2026-12-06T15:48:25.0279670Z Failures: 1 (HIGH: 1, CRITICAL: 0)
+Security and Terraform	Scan Terraform configuration with Trivy	2026-12-06T15:48:25.0280078Z AWS-0131 (HIGH): Root block device is not encrypted.
+Security and Terraform	Scan Terraform configuration with Trivy	2026-12-06T15:48:25.0287875Z Failures: 1 (HIGH: 1, CRITICAL: 0)
+Security and Terraform	Scan Terraform configuration with Trivy	2026-12-06T15:48:25.0288158Z AWS-0131 (HIGH): Root block device is not encrypted.
+Security and Terraform	Scan Terraform configuration with Trivy	2026-12-06T15:48:25.0295064Z Failures: 1 (HIGH: 1, CRITICAL: 0)
+Security and Terraform	Scan Terraform configuration with Trivy	2026-12-06T15:48:25.0295431Z AWS-0053 (HIGH): Load balancer is exposed publicly.
+Security and Terraform	Scan Terraform configuration with Trivy	2026-12-06T15:48:25.0302837Z Failures: 1 (HIGH: 1, CRITICAL: 0)
+Security and Terraform	Scan Terraform configuration with Trivy	2026-12-06T15:48:25.0303129Z AWS-0095 (HIGH): Topic does not have encryption enabled.
+Security and Terraform	Scan Terraform configuration with Trivy	2026-12-06T15:48:25.0307709Z Failures: 2 (HIGH: 0, CRITICAL: 2)
+Security and Terraform	Scan Terraform configuration with Trivy	2026-12-06T15:48:25.0308039Z AWS-0104 (CRITICAL): Security group rule allows unrestricted egress to any IP address.
+Security and Terraform	Scan Terraform configuration with Trivy	2026-12-06T15:48:25.0314571Z AWS-0104 (CRITICAL): Security group rule allows unrestricted egress to any IP address.
+Security and Terraform	Scan Terraform configuration with Trivy	2026-12-06T15:48:25.0323012Z Failures: 1 (HIGH: 1, CRITICAL: 0)
+Security and Terraform	Scan Terraform configuration with Trivy	2026-12-06T15:48:25.0323386Z AWS-0132 (HIGH): Bucket does not encrypt data with a customer managed key.

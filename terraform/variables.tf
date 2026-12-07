@@ -160,6 +160,7 @@ variable "github_oidc_provider_arn" {
 }
 
 variable "notification_email" {
+  sensitive   = true
   description = "Optional address for the SNS subscription to budget and CloudWatch alerts. Supply through TF_VAR_notification_email."
   type        = string
   default     = null

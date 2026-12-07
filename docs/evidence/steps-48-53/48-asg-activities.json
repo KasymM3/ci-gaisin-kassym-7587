@@ -1,0 +1,37 @@
+[
+  {
+    "ActivityId": "2d36893c-25cb-c1ae-1802-d190da95520c",
+    "AutoScalingGroupName": "ci-gaisin-kassym-7587-k3s-workers",
+    "Description": "Launching a new EC2 instance: i-04e52b963d9b37cee",
+    "Cause": "At 2026-12-07T05:45:47Z an instance was launched in response to an unhealthy instance needing to be replaced.",
+    "StartTime": "2026-12-07T05:45:49.040000+00:00",
+    "StatusCode": "WaitingForInstanceWarmup",
+    "Progress": 90,
+    "Details": "{\"Availability Zone ID\":\"use1-az2\",\"Subnet ID\":\"subnet-01667750b430dfb82\",\"Availability Zone\":\"us-east-1b\"}",
+    "AutoScalingGroupARN": "arn:aws:autoscaling:us-east-1:240704557651:autoScalingGroup:25fd19f0-a355-4b0a-8fa7-5a08a7786e3f:autoScalingGroupName/ci-gaisin-kassym-7587-k3s-workers"
+  },
+  {
+    "ActivityId": "2d86893c-25ab-f36a-fec5-6cfa80d2fd00",
+    "AutoScalingGroupName": "ci-gaisin-kassym-7587-k3s-workers",
+    "Description": "Terminating EC2 instance: i-0c42e8269eded0e06",
+    "Cause": "At 2026-12-07T05:45:46Z an instance was taken out of service in response to an EC2 health check indicating it has been terminated or stopped.",
+    "StartTime": "2026-12-07T05:45:47.004000+00:00",
+    "EndTime": "2026-12-07T05:46:19+00:00",
+    "StatusCode": "Successful",
+    "Progress": 100,
+    "Details": "{\"Availability Zone ID\":\"use1-az2\",\"Subnet ID\":\"subnet-01667750b430dfb82\",\"Availability Zone\":\"us-east-1b\"}",
+    "AutoScalingGroupARN": "arn:aws:autoscaling:us-east-1:240704557651:autoScalingGroup:25fd19f0-a355-4b0a-8fa7-5a08a7786e3f:autoScalingGroupName/ci-gaisin-kassym-7587-k3s-workers"
+  },
+  {
+    "ActivityId": "c6d6892e-15a5-4c8b-e504-80796b8a412a",
+    "AutoScalingGroupName": "ci-gaisin-kassym-7587-k3s-workers",
+    "Description": "Launching a new EC2 instance: i-0c42e8269eded0e06",
+    "Cause": "At 2026-12-06T13:22:42Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2.",
+    "StartTime": "2026-12-06T13:22:44.179000+00:00",
+    "EndTime": "2026-12-06T13:25:49+00:00",
+    "StatusCode": "Successful",
+    "Progress": 100,
+    "Details": "{\"Availability Zone ID\":\"use1-az2\",\"Subnet ID\":\"subnet-01667750b430dfb82\",\"Availability Zone\":\"us-east-1b\"}",
+    "AutoScalingGroupARN": "arn:aws:autoscaling:us-east-1:240704557651:autoScalingGroup:25fd19f0-a355-4b0a-8fa7-5a08a7786e3f:autoScalingGroupName/ci-gaisin-kassym-7587-k3s-workers"
+  }
+]

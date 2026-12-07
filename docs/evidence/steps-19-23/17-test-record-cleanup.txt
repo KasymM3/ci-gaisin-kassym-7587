@@ -1,0 +1,15 @@
+{
+  "CommandId": "0d4dfca7-f37e-44cd-bdec-7f587afc610e",
+  "InstanceId": "i-0c838f08f23cad337",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-06T12:15:07.053Z",
+  "ExecutionEndDateTime": "2026-12-06T12:15:07.053Z"
+}
+
+                title                 
+--------------------------------------
+ css4005-replication-20261206T121211Z
+(1 row)
+
+DELETE 1

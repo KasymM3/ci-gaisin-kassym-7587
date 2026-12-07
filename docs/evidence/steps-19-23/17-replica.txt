@@ -1,0 +1,53 @@
+{
+  "CommandId": "f1a23fc6-2a7c-4bd0-b008-13b5dcdc538c",
+  "InstanceId": "i-0c415bdc6de83c509",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-06T12:15:07.103Z",
+  "ExecutionEndDateTime": "2026-12-06T12:15:07.103Z"
+}
+
+UTC 2026-12-06 12:15:07
+ip-10-244-22-10.ec2.internal
+status: done
+NAME          SIZE TYPE FSTYPE MOUNTPOINTS
+nvme0n1        10G disk        
+├─nvme0n1p1    10G part xfs    /
+└─nvme0n1p128  10M part vfat   /boot/efi
+nvme1n1        10G disk xfs    /var/lib/pgsql/campus-data
+TARGET                     SOURCE       FSTYPE
+/var/lib/pgsql/campus-data /dev/nvme1n1 xfs
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme1n1     10G  178M  9.8G   2% /var/lib/pgsql/campus-data
+postgresql: active
+amazon-cloudwatch-agent: active
+campus-postgres-exporter: active
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      200     10.244.22.10:5432      0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:9187      0.0.0.0:*   
+LISTEN 0      200        127.0.0.1:5432      0.0.0.0:*   
+ version | in_recovery 
+---------+-------------
+ 17.12   | t
+(1 row)
+
+                 name                 |    setting    
+--------------------------------------+---------------
+ credcheck.encrypted_password_allowed | off
+ credcheck.password_min_length        | 16
+ credcheck.password_min_special       | 0
+ hot_standby                          | on
+ max_wal_senders                      | 5
+ password_encryption                  | scram-sha-256
+ shared_preload_libraries             | credcheck
+ ssl                                  | on
+ wal_level                            | replica
+(9 rows)
+
+pg_stat_database_numbackends{datid="16384",datname="campus"} 2
+pg_up 1
+  status   | sender_host  | sender_port | latest_end_lsn 
+-----------+--------------+-------------+----------------
+ streaming | 10.244.21.10 |        5432 | 0/3000060
+(1 row)
+

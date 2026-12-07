@@ -1,0 +1,121 @@
+{
+  "before": {
+    "original_endpoint": "postgresql+psycopg://app_rw:${DB_PASSWORD}@10.244.21.10:5432/campus?sslmode=require",
+    "original_replicas": 2,
+    "primary": "i-0c838f08f23cad337",
+    "replica": "i-0c415bdc6de83c509",
+    "items": [
+      {
+        "title": "CSS4005 01a24f03 before failover 1",
+        "description": "Temporary CSS4005 recovery drill record",
+        "id": 84,
+        "created_at": "2026-12-07T05:52:29.708114",
+        "attachment_name": null
+      },
+      {
+        "title": "CSS4005 01a24f03 before failover 2",
+        "description": "Temporary CSS4005 recovery drill record",
+        "id": 85,
+        "created_at": "2026-12-07T05:52:30.374424",
+        "attachment_name": null
+      },
+      {
+        "title": "CSS4005 01a24f03 before failover 3",
+        "description": "Temporary CSS4005 recovery drill record",
+        "id": 86,
+        "created_at": "2026-12-07T05:52:30.958002",
+        "attachment_name": null
+      },
+      {
+        "title": "CSS4005 01a24f03 created on promoted replica",
+        "description": "Temporary CSS4005 recovery drill record",
+        "id": 117,
+        "created_at": "2026-12-07T05:55:08.078538",
+        "attachment_name": null
+      }
+    ],
+    "replica_read": "84|CSS4005 01a24f03 before failover 1\n85|CSS4005 01a24f03 before failover 2\n86|CSS4005 01a24f03 before failover 3",
+    "lsn": "0/3016A80|0/3016A80|0",
+    "verified_backup": {
+      "object": {
+        "Key": "backups/campus-20261207T055352Z-c89cca11067f6c8f.dump",
+        "LastModified": "2026-12-07T05:53:54+00:00",
+        "Size": 4754
+      },
+      "server_output": "2026-12-07T05:53:54+0000 ip-10-244-21-10.ec2.internal backup.sh[103401]: Verified 4754 bytes at s3://ci-gaisin-kassym-7587-storage/backups/campus-20261207T055352Z-c89cca11067f6c8f.dump\n"
+    }
+  },
+  "outage_started_utc": "2026-12-07T05:54:15+00:00",
+  "primary_verified_stopped_utc": "2026-12-07T05:54:37+00:00",
+  "promotion_output": "Promoted in 0 seconds. Update the app endpoint and verify a write within 3600 seconds of outage.\n",
+  "application_endpoint_switch": "configmap/podcast-app patched\ndeployment.apps/podcast-app restarted\nWaiting for deployment \"podcast-app\" rollout to finish: 0 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 old replicas are pending termination...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 old replicas are pending termination...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 old replicas are pending termination...\ndeployment \"podcast-app\" successfully rolled out\npostgresql+psycopg://app_rw:${DB_PASSWORD}@10.244.22.10:5432/campus?sslmode=require\n",
+  "crud_recovered_utc": "2026-12-07T05:55:18+00:00",
+  "rto_seconds": 63,
+  "lost_sample_records": 0,
+  "preserved_sample_records": [
+    {
+      "title": "CSS4005 01a24f03 before failover 1",
+      "description": "Temporary CSS4005 recovery drill record",
+      "id": 84,
+      "created_at": "2026-12-07T05:52:29.708114",
+      "attachment_name": null
+    },
+    {
+      "title": "CSS4005 01a24f03 before failover 2",
+      "description": "Temporary CSS4005 recovery drill record",
+      "id": 85,
+      "created_at": "2026-12-07T05:52:30.374424",
+      "attachment_name": null
+    },
+    {
+      "title": "CSS4005 01a24f03 before failover 3",
+      "description": "Temporary CSS4005 recovery drill record",
+      "id": 86,
+      "created_at": "2026-12-07T05:52:30.958002",
+      "attachment_name": null
+    }
+  ],
+  "first_write_on_new_primary": {
+    "title": "CSS4005 01a24f03 created on promoted replica",
+    "description": "Temporary CSS4005 recovery drill record",
+    "id": 117,
+    "created_at": "2026-12-07T05:55:08.078538",
+    "attachment_name": null
+  },
+  "failover_http": {
+    "total": 53,
+    "200": 28,
+    "failed": 25
+  },
+  "old_primary_returned_as_standby": {
+    "state": "t\n10.244.22.10|streaming",
+    "post_failover_records": "84|CSS4005 01a24f03 before failover 1\n85|CSS4005 01a24f03 before failover 2\n86|CSS4005 01a24f03 before failover 3\n117|CSS4005 01a24f03 created on promoted replica"
+  },
+  "replica_fenced_utc": "2026-12-07T05:56:23+00:00",
+  "failback_promotion": "Promoted in 0 seconds. Update the app endpoint and verify a write within 3600 seconds of outage.\n",
+  "original_endpoint_restored": "configmap/podcast-app patched\ndeployment.apps/podcast-app restarted\ndeployment.apps/podcast-app scaled\nWaiting for deployment \"podcast-app\" rollout to finish: 0 out of 2 new replicas have been updated...\nWaiting for deployment \"podcast-app\" rollout to finish: 0 of 2 updated replicas are available...\nWaiting for deployment \"podcast-app\" rollout to finish: 1 of 2 updated replicas are available...\ndeployment \"podcast-app\" successfully rolled out\npostgresql+psycopg://app_rw:${DB_PASSWORD}@10.244.21.10:5432/campus?sslmode=require\n",
+  "failback_outage_seconds": 44,
+  "restored_writer_records": "84|CSS4005 01a24f03 before failover 1\n85|CSS4005 01a24f03 before failover 2\n86|CSS4005 01a24f03 before failover 3\n117|CSS4005 01a24f03 created on promoted replica",
+  "final": {
+    "primary": "f",
+    "replica": "t\n10.244.21.10|streaming",
+    "replicated_records": "84|CSS4005 01a24f03 before failover 1\n85|CSS4005 01a24f03 before failover 2\n86|CSS4005 01a24f03 before failover 3\n117|CSS4005 01a24f03 created on promoted replica",
+    "ready": [
+      200,
+      {
+        "ready": true,
+        "checks": {
+          "db": true,
+          "storage": true
+        }
+      }
+    ],
+    "backup_timer": "active",
+    "kept_volume_directories": "/var/lib/pgsql/campus-data/data.before-01a24f03"
+  },
+  "failback_http": {
+    "total": 52,
+    "200": 13,
+    "failed": 39
+  }
+}

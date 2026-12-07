@@ -1,0 +1,8 @@
+Lint and tests	Application and password policy tests	2026-12-06T15:45:28.1163476Z ______________________________ test_ci_gate_demo _______________________________
+Lint and tests	Application and password policy tests	2026-12-06T15:45:28.1163771Z     def test_ci_gate_demo():
+Lint and tests	Application and password policy tests	2026-12-06T15:45:28.1163967Z >       assert 60 == 61
+Lint and tests	Application and password policy tests	2026-12-06T15:45:28.1164141Z E       assert 60 == 61
+Lint and tests	Application and password policy tests	2026-12-06T15:45:28.1164347Z tests/test_ci_gate_demo.py:2: AssertionError
+Lint and tests	Application and password policy tests	2026-12-06T15:45:28.1172511Z FAILED tests/test_ci_gate_demo.py::test_ci_gate_demo - assert 60 == 61
+Security and Terraform	Audit Python dependencies	2026-12-06T15:45:35.2801085Z pytest 8.3.5   PYSEC-2026-1845 9.0.3
+Security and Terraform	Audit Python dependencies	2026-12-06T15:45:35.2801624Z pytest 8.3.5   PYSEC-2026-1845 9.0.3

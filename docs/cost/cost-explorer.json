@@ -1,0 +1,43 @@
+{
+  "GroupDefinitions": [
+    {
+      "Type": "DIMENSION",
+      "Key": "RECORD_TYPE"
+    }
+  ],
+  "ResultsByTime": [
+    {
+      "TimePeriod": {
+        "Start": "2026-12-03",
+        "End": "2026-12-07"
+      },
+      "Total": {},
+      "Groups": [
+        {
+          "Keys": [
+            "Credit"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "-3.0165525218",
+              "Unit": "USD"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "Usage"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "3.0165524967",
+              "Unit": "USD"
+            }
+          }
+        }
+      ],
+      "Estimated": true
+    }
+  ],
+  "DimensionValueAttributes": []
+}

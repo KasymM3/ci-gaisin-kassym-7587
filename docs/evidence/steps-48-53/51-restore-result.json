@@ -1,0 +1,15 @@
+{
+  "snapshot": {
+    "object": {
+      "Key": "backups/campus-20261207T055716Z-4cb15c2f6325df65.dump",
+      "LastModified": "2026-12-07T05:57:18+00:00",
+      "Size": 4789
+    },
+    "server_output": "2026-12-07T05:57:18+0000 ip-10-244-21-10.ec2.internal backup.sh[2010]: Verified 4789 bytes at s3://ci-gaisin-kassym-7587-storage/backups/campus-20261207T055716Z-4cb15c2f6325df65.dump\n"
+  },
+  "source_count_and_fingerprint": "4|af2cfda6c803150fc1dd303c089af479",
+  "restore_output": "4\nElapsed 0 seconds of 3600 allowed\n4|af2cfda6c803150fc1dd303c089af479\n",
+  "known_records_restored": "84|CSS4005 01a24f03 before failover 1\n85|CSS4005 01a24f03 before failover 2\n86|CSS4005 01a24f03 before failover 3\n117|CSS4005 01a24f03 created on promoted replica",
+  "wall_seconds": 6,
+  "destination": "podcast_restore_01a24f03"
+}

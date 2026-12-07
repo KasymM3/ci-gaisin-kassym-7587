@@ -1,0 +1,13 @@
+Instance: i-0be9d657adebf8ac4
+Command: a3f84fcd-4e09-42a7-80cb-09a5d1b9fb1b
+Status: Success
+
+NAME          REFERENCE                TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+podcast-app   Deployment/podcast-app   cpu: 6%/60%   2         6         2          3m22s
+NAME                           CPU(cores)   MEMORY(bytes)   
+podcast-app-744476cbf6-p7z46   86m          86Mi            
+podcast-app-744476cbf6-xptd5   3m           86Mi            
+NAME                                     CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+ip-10-244-11-10.ec2.internal             111m         5%       1049Mi          56%         
+ip-10-244-11-200.ec2.internal-e4b0b3da   217m         10%      391Mi           21%         
+ip-10-244-12-254.ec2.internal-058d7e90   19m          0%       387Mi           21%         

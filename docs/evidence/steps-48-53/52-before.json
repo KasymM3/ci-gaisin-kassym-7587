@@ -1,0 +1,11 @@
+{
+  "original": {
+    "revision": 6,
+    "image": "240704557651.dkr.ecr.us-east-1.amazonaws.com/ci-gaisin-kassym-7587-app@sha256:f0c4b9a9e567aeed539f07f4b08a046209a75bce221b99856ab9f1b9cfac3f04",
+    "init_image": "240704557651.dkr.ecr.us-east-1.amazonaws.com/ci-gaisin-kassym-7587-app@sha256:f0c4b9a9e567aeed539f07f4b08a046209a75bce221b99856ab9f1b9cfac3f04",
+    "sha": "2dafeb78361f46711758b04777c1617b76a2544e",
+    "version": "2dafeb78361f"
+  },
+  "old_sha": "a732363606270ba45977d4aea82c3b804d23b55c",
+  "old_image": "240704557651.dkr.ecr.us-east-1.amazonaws.com/ci-gaisin-kassym-7587-app@sha256:1d18ad750417098d3814fdeaae397afee927765308d0d33570eb762dde307dad"
+}

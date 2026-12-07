@@ -1,0 +1,15 @@
+{
+    "desired": 2,
+    "workers": [
+        {
+            "id": "i-048f98adbef733dbb",
+            "state": "InService",
+            "zone": "us-east-1a"
+        },
+        {
+            "id": "i-0c42e8269eded0e06",
+            "state": "InService",
+            "zone": "us-east-1b"
+        }
+    ]
+}

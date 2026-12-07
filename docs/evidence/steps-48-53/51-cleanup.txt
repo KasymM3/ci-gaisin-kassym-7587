@@ -1,0 +1,1 @@
+Dropped the isolated restore database. All drill rows were removed from the application database and their deletion was verified on the standby.
