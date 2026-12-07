@@ -36,18 +36,23 @@ data "aws_caller_identity" "current" {}
 data "aws_partition" "current" {}
 
 resource "aws_budgets_budget" "monthly" {
-  name         = "${var.prefix}-monthly"
+  name         = "${var.prefix}-budget"
   budget_type  = "COST"
   time_unit    = "MONTHLY"
   limit_amount = tostring(var.monthly_budget_usd)
   limit_unit   = "USD"
 
-  notification {
-    comparison_operator       = "GREATER_THAN"
-    notification_type         = "ACTUAL"
-    threshold                 = 100
-    threshold_type            = "PERCENTAGE"
-    subscriber_sns_topic_arns = [aws_sns_topic.alerts.arn]
+  dynamic "notification" {
+    for_each = [50, 80, 100]
+
+    content {
+      comparison_operator        = "GREATER_THAN"
+      notification_type          = "ACTUAL"
+      threshold                  = notification.value
+      threshold_type             = "PERCENTAGE"
+      subscriber_email_addresses = var.notification_email == null ? [] : [var.notification_email]
+      subscriber_sns_topic_arns  = var.notification_email == null ? [aws_sns_topic.alerts.arn] : []
+    }
   }
 
   depends_on = [aws_sns_topic_policy.alerts]

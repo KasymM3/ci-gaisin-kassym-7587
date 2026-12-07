@@ -1,0 +1,54 @@
+{
+  "method": "AWS VPC Reachability Analyzer modeled the deployed network configuration. No packets were sent.",
+  "region": "us-east-1",
+  "destination_ip": "10.244.21.10",
+  "destination_eni": "eni-039ea3bf61ad23d90",
+  "protocol": "TCP",
+  "port": 5432,
+  "analyses": [
+    {
+      "source": "Public us-east-1a / ALB ENI",
+      "source_subnet_cidr": "10.244.1.0/24",
+      "source_eni": "eni-06c20121c6b620cae",
+      "AnalysisId": "nia-020b59faf993ccaba",
+      "PathId": "nip-06ac8a00b84cd8a88",
+      "Started": "2026-12-07T13:13:00.251000+00:00",
+      "Status": "succeeded",
+      "StatusMessage": null,
+      "Reachable": false,
+      "ExplanationCodes": [
+        "ENI_SG_RULES_MISMATCH",
+        "SUBNET_ACL_RESTRICTION",
+        "ENI_SG_RULES_MISMATCH"
+      ]
+    },
+    {
+      "source": "Public us-east-1b / ALB ENI",
+      "source_subnet_cidr": "10.244.2.0/24",
+      "source_eni": "eni-0f5777c54240bddae",
+      "AnalysisId": "nia-050ffc78c182b4a6f",
+      "PathId": "nip-0982185e23db004a6",
+      "Started": "2026-12-07T13:13:04.423000+00:00",
+      "Status": "succeeded",
+      "StatusMessage": null,
+      "Reachable": false,
+      "ExplanationCodes": [
+        "ENI_SG_RULES_MISMATCH",
+        "SUBNET_ACL_RESTRICTION",
+        "ENI_SG_RULES_MISMATCH"
+      ]
+    },
+    {
+      "source": "Private us-east-1a / k3s worker ENI",
+      "source_subnet_cidr": "10.244.11.0/24",
+      "source_eni": "eni-073789885aee9f493",
+      "AnalysisId": "nia-026132c879a676145",
+      "PathId": "nip-04259cf2d083d77c7",
+      "Started": "2026-12-07T13:13:08.341000+00:00",
+      "Status": "succeeded",
+      "StatusMessage": null,
+      "Reachable": true,
+      "ExplanationCodes": null
+    }
+  ]
+}

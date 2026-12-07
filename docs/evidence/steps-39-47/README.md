@@ -19,3 +19,5 @@
 Сохранённые графики Grafana показывают данные после запуска Prometheus. Prometheus хранит данные на диске пода. Графики и выгрузка сохраняют результаты при пересоздании пода. Графики CloudWatch охватывают весь нагрузочный прогон. Тестовые записи из нагрузки и вложение удалены.
 
 После автоматического scale-in из k3s удалена запись уже завершённого узла. Kubernetes восстановил две готовые реплики приложения, мониторинг работает на оставшихся EC2. Проверка /readyz вернула HTTP 200.
+
+The [public-subnet Reachability Analyzer results](43-public-subnet-reachability.json) record both public ALB ENIs blocked from PostgreSQL TCP 5432. The private worker ENI is the reachable control. AWS analyzed the deployed configuration without sending TCP packets.
