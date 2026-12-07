@@ -45,6 +45,8 @@ Cost Explorer, UnblendedCost, UTC 3 December inclusive through 7 December exclus
 
 Net cost rounds to $0.00. The report keeps month-long workload cost and credit-covered account usage in their original scopes. AWS may add late usage within the period. See [Cost Explorer API](https://docs.aws.amazon.com/cli/latest/reference/ce/get-cost-and-usage.html).
 
-On 7 December AWS Budgets returned **ci-gaisin-kassym-7587-budget** as monthly USD 25, with three actual-cost alerts at 50%, 80% and 100%, all OK. The live name differs from the Terraform -monthly name. An alert does not stop billing.
+The [refreshed Cost Explorer export](cost-explorer-07-dec-refresh.json) covers 1–7 December UTC, with 7 December partial. The account showed **$4.04 usage before credits**, **−$4.04 credits** and **$0.00 net**, rounded to cents. This seven-day view covers the project period available at export. Estimates can change as AWS posts additional usage.
+
+AWS Budgets returned **ci-gaisin-kassym-7587-budget** as monthly USD 25, with actual-cost alerts at 50%, 80% and 100%, all OK. Terraform now declares that name and those thresholds. The existing budget was imported into the project state. The budget sends notifications when spending crosses a threshold.
 
 The compute, NAT, ALB and public addresses alone model $109.281 per 730 h, about $0.15 per hour before storage or variable usage. One NAT saves $36.50/month in fixed gateway and address charges compared with two. Using k3s avoids a separate managed control-plane service, ASG scale-in returns to two agents, and expiry policies constrain backups, logs and ECR storage. Short deployment windows and final deletion prevent continuous hourly charges.

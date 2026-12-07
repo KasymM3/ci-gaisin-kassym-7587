@@ -60,6 +60,7 @@ jobs:
           terraform fmt -check -recursive terraform
           terraform -chdir=terraform init -backend=false -input=false -lockfile=readonly
           terraform -chdir=terraform validate
+          terraform -chdir=terraform test -filter=tests/database-passwords.tftest.hcl
           bash -n scripts/deploy.sh
           bash -n scripts/deploy-via-ssm.sh
       - name: Scan Terraform configuration with Trivy

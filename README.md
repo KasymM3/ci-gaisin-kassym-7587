@@ -1,231 +1,99 @@
-# campus-app — final project template
+# Podcast episodes on AWS
 
-> **CSS4005 Cloud Infrastructure Construction — Final Project template (Narxoz University).** Click **“Use this template”** to create your own public repo.
-> Assignment: [final-project.pdf](https://weeebdev-edu.github.io/css4005/pdfs/final-project.pdf) · Rubric: [final-project-rubric.pdf](https://weeebdev-edu.github.io/css4005/pdfs/final-project-rubric.pdf) · Report template: [final-project-report-template.pdf](https://weeebdev-edu.github.io/css4005/pdfs/final-project-report-template.pdf) · Free tier guide: [free-tier-guide.pdf](https://weeebdev-edu.github.io/css4005/pdfs/free-tier-guide.pdf)
+CSS4005 final project by Gaisin Kassym Salamatovich. The FastAPI application manages podcast episodes and attachments. The AWS deployment serves the API over HTTPS, runs k3s on autoscaled ARM64 EC2 workers and stores episode records in self-managed PostgreSQL.
 
+## Architecture
 
-A small, production-shaped web service that you **deploy and operate** for your
-final project. The app is done for you, already observable and configurable.
-Your job is everything around it: infrastructure, containers, orchestration,
-CI/CD, secrets, monitoring, logging, security and the database.
+![AWS deployment spanning two availability zones](docs/architecture.png)
 
-Click **Use this template** to create your own repository (public, so it works
-as a portfolio). Read your course's final-project assignment for the exact
-requirements and your personal variant.
+The public ALB sends HTTPS traffic to Traefik on k3s workers in private subnets. PostgreSQL runs in dedicated private subnets with TLS streaming replication across two zones. The app stores attachments in a private S3 bucket and returns short-lived download URLs. S3 also holds logical backups, and Amazon Data Lifecycle Manager snapshots encrypted EBS data volumes.
 
-## What the app does
+| Layer | Technology |
+| --- | --- |
+| Application | FastAPI, SQLAlchemy, PostgreSQL, S3 |
+| Infrastructure | Terraform, AWS VPC, ALB, EC2 Auto Scaling, EBS |
+| Orchestration and release | k3s, Traefik, Kubernetes HPA, GitHub Actions, OIDC, ECR, SSM |
+| Monitoring and logs | Prometheus, Grafana, CloudWatch, Fluent Bit, SNS |
 
-- Stores **items** (title, description) in a relational database:
-  **PostgreSQL** or **MySQL**.
-- Stores **attachments** in object storage: a local folder, **Amazon S3** or
-  **Google Cloud Storage**.
-- Optionally records every write as an event in **ClickHouse** (analytics).
-- Exposes **health checks**, **Prometheus metrics** and **JSON logs**.
-- Has a **password policy checker** you can use in your security checks.
+See the [architecture decisions](docs/adr/) and [variant settings](terraform/terraform.tfvars).
 
-## Run it locally (5 minutes)
+## Run locally
 
-You need Docker with Compose.
+Start the app and PostgreSQL with Docker Compose. Set a local app key of at least 32 characters and a local database password in the copied environment file.
 
 ```bash
-cp .env.example .env            # edit the values; never commit .env
-docker compose up --build       # app + PostgreSQL
-curl localhost:8000/readyz      # {"ready":true,...}
-curl -X POST localhost:8000/api/items -H 'content-type: application/json' -d '{"title":"hello"}'
+cp .env.example .env
+docker compose up --build
+curl --fail http://localhost:8000/readyz
 ```
 
-Other local setups:
+Use [the interactive API docs](http://localhost:8000/docs) to create an episode, upload an attachment and download it. The `monitoring` Compose profile adds local Prometheus and Grafana.
 
-```bash
-# MySQL instead of PostgreSQL: switch DB_URL in .env to the mysql line, then
-docker compose --profile mysql up --build
-# ClickHouse analytics: uncomment CLICKHOUSE_URL in .env, then
-docker compose --profile clickhouse up --build
-# Prometheus (:9090) + Grafana (:3000, admin / GRAFANA_ADMIN_PASSWORD) with a ready dashboard
-docker compose --profile monitoring up --build
-# Port already taken on your machine? APP_PORT=8080 GRAFANA_PORT=3300 docker compose ...
-```
+## Deploy to AWS
 
-Run the tests and the linter without Docker:
-
-```bash
-make venv && make test && make lint
-```
-
-## Configuration (environment variables)
-
-Every setting is an environment variable. **Any secret can instead be read from
-a file**: set `NAME_FILE=/path/to/file` (this is how Kubernetes and Docker
-secrets are mounted).
-
-| Variable | Required | Example / default | Meaning |
-|---|---|---|---|
-| `SECRET_KEY` | **yes** | 48 random chars | App secret. The app refuses to start if it's missing or shorter than 32 characters. |
-| `DB_URL` | **yes** | `postgresql+psycopg://app_rw:${DB_PASSWORD}@db:5432/campus` | Database. Use `mysql+pymysql://...` for MySQL. |
-| `DB_PASSWORD` | if `DB_URL` has `${DB_PASSWORD}` | from your secret manager | Filled into `DB_URL` and URL-encoded by the app. |
-| `CLICKHOUSE_URL` | no | `clickhouse://analytics:PW@clickhouse:8123/campus` | Enables the ClickHouse events table. |
-| `STORAGE_BACKEND` | no | `local` · `s3` · `gcs` | Where attachments go. |
-| `BUCKET` | for s3/gcs | `ivanov-230103-files` | Bucket name (or a folder for `local`). |
-| `APP_NAME` | no | `campus-app` | Shown on the home page. |
-| `APP_OWNER` | no | `Ivanov Ivan (230103001)` | **Put your name and ID here.** Shown on `/` and `/info`. |
-| `APP_VERSION`, `GIT_SHA` | no | set by your CI | Shown on `/info`; useful to prove which release is running. |
-| `LOG_LEVEL`, `LOG_FORMAT` | no | `INFO`, `json` | Logging. Keep JSON in production. |
-| `PASSWORD_MIN_LENGTH` | no | `12` | Used by the password checker. |
-| `PASSWORD_REQUIRE_SYMBOL` | no | `false` | Set to `true` to require punctuation in passwords. |
-
-Cloud credentials are **not** configured here. boto3 (AWS) and
-google-cloud-storage (GCP) use their default credential chains: an instance
-role or service account in the cloud, `AWS_ENDPOINT_URL` for local emulators.
-Never put access keys in the image, the repo or `.env` files you commit.
-
-## Endpoints
-
-| Method & path | What it does |
-|---|---|
-| `GET /` | HTML page with app name, owner, version and the host that served it |
-| `GET /info` | JSON: version, git sha, hostname, db engine, storage backend |
-| `GET /healthz` | Liveness: the process is up (no dependencies checked) |
-| `GET /readyz` | Readiness: database and storage reachable, else **503** |
-| `GET /metrics` | Prometheus: `http_requests_total`, `http_request_duration_seconds`, `items_total`, `db_up` |
-| `GET/POST /api/items` | List (with `limit`, `offset`) / create items |
-| `GET/PUT/DELETE /api/items/{id}` | Read / update / delete one item |
-| `POST/GET /api/items/{id}/attachment` | Upload / download a file (multipart field `file`, max 10 MB) |
-| `POST /api/admin/check-password` | `{"password": "..."}` → which policy rules pass |
-
-With `STORAGE_BACKEND=s3`, attachment downloads redirect to a presigned URL valid for up to five minutes.
-
-Interactive API docs: `http://localhost:8000/docs`.
-
-## PostgreSQL roles
-
-On the deployment database `campus`, run `app/sql/postgres_roles.sql` as a
-PostgreSQL superuser before starting the app. The script makes `admin` the owner
-of `items` and gives `app_rw` read/write access and `app_ro` read access. Use
-`app_rw` in `DB_URL` and run schema changes as `admin`. The local Compose
-quickstart uses `app_rw` as the PostgreSQL bootstrap superuser.
-
-## What's in the repo
-
-```
-app/                 the service (FastAPI, SQLAlchemy, prometheus-client)
-app/sql/             EXAMPLE least-privilege roles for PostgreSQL / MySQL, ClickHouse DDL
-tests/               pytest suite (uses SQLite, no services needed)
-Dockerfile           multi-stage, non-root, with HEALTHCHECK
-compose.yaml         LOCAL development only
-deploy/local/        Prometheus + Grafana config for the local monitoring profile
-.github/workflows/   ci.yml: checks, ARM64 build, ECR and SSM deployment
-```
-
-## What is deliberately left for you
-
-The template stops at "runs on my laptop". Your project adds, depending on your
-course and variant:
-
-- **Infrastructure as code** (Terraform) for your cloud: AWS **or** GCP.
-- **Networking**: your own VPC, subnets and firewall rules; the database is
-  never reachable from the internet.
-- **Orchestration**: Kubernetes manifests or a Helm chart (Deployment,
-  Service, Ingress, probes using `/healthz` and `/readyz`, resource limits,
-  autoscaling), or the platform your variant requires.
-- **Database**: your own PostgreSQL / MySQL (and ClickHouse if your variant
-  has it) with separate roles (`admin`, `app_rw`, `app_ro`), a password policy
-  and backups. Start from `app/sql/`, then harden it.
-- **Secrets**: a cloud secret manager (AWS Secrets Manager / SSM Parameter
-  Store, or GCP Secret Manager), delivered to the app as env vars or files.
-- **Monitoring and logging**: scrape `/metrics`, dashboards, alert rules,
-  central collection of the JSON logs.
-
-Keep the app code mostly as it is: you're graded on how you build, ship, secure
-and run it, not on new features.
-
-## Этап 3. Terraform для персонального варианта
-
-В [terraform/terraform.tfvars](terraform/terraform.tfvars) находятся параметры проекта
-`ci-gaisin-kassym-7587`. Terraform описывает VPC с публичными и приватными
-подсетями, ALB, k3s на EC2 с автомасштабированием рабочих узлов, PostgreSQL
-на двух отдельных ВМ, S3, ECR и алерты CloudWatch. В
-[REPORT.md](REPORT.md) указано, где применяется каждый параметр.
-
-Эти команды нужно выполнить из корня проекта в терминале WSL.
+Use AWS credentials for the target account, Terraform 1.10 or later, the repository's pinned providers and AWS CLI. Set `TF_VAR_notification_email` in your shell to receive the three AWS Budgets alerts by email and subscribe to CloudWatch alarm notifications via SNS. Keep credentials, `.env`, state and plans out of Git.
 
 ```bash
 umask 077
 install -d -m 0700 terraform/.terraform/state
-terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform init -lockfile=readonly
 terraform -chdir=terraform fmt -check -recursive
 terraform -chdir=terraform validate
+terraform -chdir=terraform plan -out=.terraform/state/deploy.tfplan
+terraform -chdir=terraform apply .terraform/state/deploy.tfplan
 ```
 
-Эти команды инициализируют провайдеры и проверяют конфигурацию без создания
-ресурсов AWS. `terraform plan` после обычного `terraform init` покажет
-будущие изменения. `terraform apply` создаёт ресурсы и требует AWS-учётку
-с правами на создание IAM-ролей и остальных описанных ресурсов. State с
-паролями хранится в каталоге `terraform/.terraform/state/` внутри WSL.
-Сохраняй в Git `terraform.tfvars` и `.terraform.lock.hcl`.
+For an existing deployment, use its original state. If the budget already exists outside the state, import it before applying a plan that includes it. Set the same notification email as the existing budget.
 
-AWS Budgets отправляет уведомление в SNS при превышении 25 USD. Чтобы
-получать письма от AWS Budgets и CloudWatch, задай `TF_VAR_notification_email`
-перед планом и подтверди подписку SNS. EC2, ALB и NAT Gateway рассчитаны на
-короткие учебные запуски. Одна только круглосуточная работа ALB и NAT
-Gateway в `us-east-1` превышает 25 USD в месяц. Перед запуском оцени
-стоимость и запланируй удаление ресурсов после проверки.
-[Тарифы VPC](https://aws.amazon.com/vpc/pricing/)
-и [тарифы ELB](https://aws.amazon.com/elasticloadbalancing/pricing/).
+```bash
+account_id=$(aws sts get-caller-identity --query Account --output text)
+terraform -chdir=terraform import module.monitoring.aws_budgets_budget.monthly \
+  "${account_id}:ci-gaisin-kassym-7587-budget"
+```
 
-### Когда инфраструктура будет развёрнута
+Configure the GitHub Actions variables from the deployment outputs. For a different repository, update the Terraform OIDC subject to match that repository.
 
-Приложение собирается для `linux/arm64`. Terraform выводит адрес ECR в
-`image_repository` и HTTPS-адрес балансировщика в `app_url`. После публикации
-образа запусти `bash scripts/deploy.sh <image>` с доступом к Kubernetes и
-SSM. На сервере k3s можно передать путь к выгрузке
-`terraform output -json kubernetes_settings` через `KUBERNETES_SETTINGS_FILE`.
-Скрипт применяет ConfigMap и HPA, читает пароль БД и ключ приложения из SSM
-и передаёт их в Kubernetes Secret. Контейнер читает секреты из файлов.
-
-Порт 80 ALB перенаправляет на HTTPS. Для проверки учебного сертификата
-используй `curl --cacert` с экспортированным публичным сертификатом ACM.
-Приложение получает доступ к вложениям через роль рабочих EC2-узлов и IMDSv2.
-На этих узлах запускай только доверенные контейнеры. Манифест в
-`k8s/monitoring/` подготавливает сбор метрик для Prometheus.
-
-Логические копии сохраняет таймер `campus-backup.timer`. Для восстановления
-можно выполнить `sudo /opt/campus/restore.sh s3://BUCKET/backups/FILE.dump campus_restore`
-на ВМ с доступом к бакету и работающим PostgreSQL. Для учебного
-переключения сначала останови первичную ВМ и дождись состояния `stopped`, затем выполни
-`sudo /opt/campus/failover.sh --primary-stopped` на реплике. Перезапусти
-деплой с `DB_HOST_OVERRIDE=<адрес реплики>` и проверь запись через ALB.
-Оставь прежнюю первичную ВМ выключенной до восстановления репликации.
-
-### CI/CD для шагов 34–38
-
-На push и pull request запускаются Ruff, Pytest, сканирование истории Git
-через Gitleaks, аудит зависимостей Python, проверки Terraform и ARM64-сборка
-с Trivy. Критические уязвимости образа блокируют выпуск. Trivy также
-показывает замечания по Terraform для разбора в отчёте.
-
-После слияния в `main` GitHub Actions получает временный доступ через OIDC,
-публикует проверенный образ с тегом Git SHA и передаёт его digest в SSM Run
-Command. Скрипт на приватном сервере k3s выполняет rolling update, проверяет
-`/readyz` и Git SHA из `/info` через HTTPS. При ошибке скрипт восстанавливает
-предыдущие ConfigMap и ревизию Deployment и возвращает ошибку в Actions.
-Задание выпуска работает только на push в `main`.
-
-После пересоздания AWS-стенда обнови переменные **Settings → Secrets and
-variables → Actions → Variables** из выходов Terraform:
-
-| GitHub variable | Значение |
+| Repository variable | Source |
 | --- | --- |
-| `AWS_REGION` | `us-east-1` |
+| `AWS_REGION`, `RESOURCE_PREFIX`, `K8S_DEPLOYMENT` | `us-east-1`, `ci-gaisin-kassym-7587`, `podcast-app` |
 | `AWS_ROLE_ARN` | `terraform -chdir=terraform output -raw github_deploy_role_arn` |
-| `RESOURCE_PREFIX` | `ci-gaisin-kassym-7587` |
-| `ECR_REPOSITORY` | Имя после первого `/` в выходе `image_repository` |
-| `K8S_DEPLOYMENT` | `podcast-app` |
+| `ECR_REPOSITORY` | Repository name after the first slash in the `image_repository` output |
 | `K3S_SERVER_INSTANCE_ID` | `terraform -chdir=terraform output -raw k3s_server_instance_id` |
 | `KUBERNETES_SETTINGS` | `terraform -chdir=terraform output -json kubernetes_settings` |
 | `APP_URL` | `terraform -chdir=terraform output -raw app_url` |
 | `ALB_CERTIFICATE_PEM` | `terraform -chdir=terraform output -raw alb_certificate_pem` |
 
-При переносе в другой GitHub-репозиторий обнови `github_oidc_subject_prefix`
-по полю `sub_claim_prefix` из
-`gh api repos/OWNER/REPO/actions/oidc/customization/sub`. Если API возвращает
-режим без immutable subject, используй `repo:OWNER/REPO`.
+A merge to protected `main` triggers the ARM64 build, image scan, ECR publish and SSM deployment. The release pins an image digest and verifies the app through HTTPS. For a manual check, use the public certificate from the current Terraform output:
+
+```bash
+terraform -chdir=terraform output -raw alb_certificate_pem > /tmp/podcast-alb.crt
+app_url=$(terraform -chdir=terraform output -raw app_url)
+curl --fail --cacert /tmp/podcast-alb.crt "$app_url/readyz"
+curl --fail --cacert /tmp/podcast-alb.crt "$app_url/info"
+```
+
+## Tests and drill results
+
+```bash
+make venv
+make test
+make lint
+terraform -chdir=terraform test -filter=tests/database-passwords.tftest.hcl
+```
+
+CI checks the API password boundary at 15 and 16 characters. The Terraform test uses the real Random provider to generate credentials and mocks AWS. It checks length and character rules without provisioning cloud resources.
+
+| Test | Observed result |
+| --- | --- |
+| Steady load at 60 requests/s | 7,201 completed, zero failed, p95 of 495 ms |
+| Planned worker-zone drain | 184 of 184 requests returned HTTP 200 |
+| Abrupt worker termination | ASG replaced the worker. The partial sample saw 9 HTTP 200, 4 HTTP 502 and 3 network errors. |
+| Rolling update and rollback drill | 43 of 43 and 42 of 42 requests returned HTTP 200, respectively |
+| PostgreSQL primary failure | Reads and writes recovered in 63 s, with all three control records present |
+| S3 logical restore | Restored four rows and matched the source fingerprint in 6 s |
+
+The [project report](REPORT.md), [AWS cost calculation](docs/cost/COST.md) and [demo video](output/DEMO.mp4) accompany these results. The $25 monthly AWS Budget alerts at 50%, 80% and 100%. The $129.16 estimate models a continuously running month.
+
+## What I learned
+
+The first rolling update returned two HTTP 502 responses while endpoints were being removed. Adding a 10-second `preStop` delay gave endpoint changes time to propagate. Separate update and rollback probes showed successful requests throughout those samples. The abrupt EC2 test showed that an ASG can replace a worker even when client requests fail during detection. Testing both cases helped me identify where to tune the ALB health checks and which claims each drill supports.

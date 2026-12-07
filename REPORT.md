@@ -91,7 +91,7 @@ AWS operates the underlying physical infrastructure and the managed service laye
 
 The stateless database NACL adds subnet-level restrictions for database, exporter, replication and return traffic. It permits response ports required by pod traffic after source NAT. The Security Groups additionally require an allowed source identity. EC2 hosts have no public SSH ingress.
 
-**Isolation proof.** A TCP probe from the workstation and a separate EC2 security group in the VPC failed on 5432. A k3s worker succeeded. The test EC2 used a private subnet with NAT to reach SSM. The temporary instance and group were removed. [Three-way probe](docs/evidence/steps-39-47/43-db-isolation.txt) · [Security module](terraform/modules/security/main.tf) · [Additional exporter rule](terraform/modules/security/monitoring.tf)
+**Isolation proof.** TCP probes from the workstation and an EC2 in a private app subnet with a separate security group failed. A k3s worker connected. On 7 December, AWS VPC Reachability Analyzer modeled TCP 5432 to 10.244.21.10 from the ALB interfaces in both public subnets. Both paths were blocked by security group and subnet ACL rules. The private worker path was reachable. This public-subnet evidence is a configuration analysis. A live TCP probe from a public EC2 remains untested. [TCP probes](docs/evidence/steps-39-47/43-db-isolation.txt) · [Public-subnet analyses](docs/evidence/steps-39-47/43-public-subnet-reachability.json)
 
 ## 4. Compute, Linux and the Kubernetes cluster
 
@@ -103,7 +103,7 @@ The podcast-app Deployment starts two replicas, requests 100m CPU and 128 MiB RA
 
 ## 5. Load balancing and auto scaling
 
-ALB has two public subnets, a port 80 redirect to port 443 and an instance target group on port 30080. Health checks require HTTP 200 from /readyz. Both workers were Healthy after the drills. ACM holds a self-signed certificate for the actual ALB DNS name. A client that trusts this certificate can verify HTTPS. A browser that lacks the trust anchor shows a warning. [ALB evidence](docs/evidence/steps-24-33/27-28-alb.txt) · [Live HTTPS](docs/evidence/steps-24-33/29-https-app.txt)
+ALB has two public subnets and redirects port 80 to 443. Its instance target group sends traffic to port 30080 and checks /readyz. To shorten failure detection, the live ALB and Terraform now use a 10-second interval and two consecutive failures, down from 30 seconds and three failures. Both workers remained healthy. All 12 post-change HTTPS readiness probes returned 200. The earlier abrupt-termination results below precede this tuning. [ALB configuration and probes](docs/evidence/steps-48-53/48-alb-health-check-update.txt) · [HTTPS certificate evidence](docs/evidence/steps-24-33/29-https-app.txt)
 
 | Test | Outcome |
 | --- | --- |
@@ -126,7 +126,7 @@ The S3 bucket uses versioning, SSE-S3 encryption, owner-enforced ownership and B
 
 ## 7. Self-hosted database
 
-PostgreSQL 17.12 runs on EC2 t4g.micro. Primary 10.244.21.10 sits in us-east-1a and replica 10.244.22.10 in us-east-1b. pg_basebackup seeds the standby, then asynchronous TLS 1.3 streaming follows WAL. One replication observation recorded 0 bytes of lag. The app uses app_rw. admin owns the schema, app_rw has DML access and app_ro can only read. CREATE TABLE for app_rw and INSERT for app_ro both failed as designed. credcheck rejects a 15-character password for CREATE ROLE and ALTER ROLE and accepts 16 alphanumeric characters without a symbol. The API and CI tests exercise the same policy. [Streaming](docs/evidence/steps-19-23/17-streaming-status.txt) · [Role tests](docs/evidence/steps-19-23/18-roles-and-password.txt)
+PostgreSQL 17.12 runs on EC2 t4g.micro. Primary 10.244.21.10 sits in us-east-1a and replica 10.244.22.10 in us-east-1b. pg_basebackup seeds the standby, then asynchronous TLS 1.3 streaming follows WAL. One replication observation recorded 0 bytes of lag. The app uses app_rw. admin owns the schema, app_rw has DML access and app_ro can only read. CREATE TABLE for app_rw and INSERT for app_ro both failed as designed. credcheck rejects a 15-character password for CREATE ROLE and ALTER ROLE and accepts 16 alphanumeric characters without a symbol. The API tests now cover 15 characters, 16 without punctuation and 16 with punctuation. CI also generates test credentials with Terraform’s Random provider against mocked AWS resources. [Streaming](docs/evidence/steps-19-23/17-streaming-status.txt) · [Role tests](docs/evidence/steps-19-23/18-roles-and-password.txt)
 
 | Drill | What was verified | Elapsed |
 | --- | --- | --- |
@@ -184,20 +184,20 @@ The protected main ruleset requires a PR and checks. It blocks force pushes. An 
 | Trivy Terraform | AWS-0053 flags the public ALB. AWS-0132 flags SSE-S3 without a customer-managed KMS key. | HIGH. Internet-facing ALB and SSE-S3 are deliberate choices. |
 | Trivy Terraform | AWS-0131 flags root device encryption in static analysis. AWS-0095 flags SNS encryption. | HIGH. Launch templates and describe-volumes show encrypted gp3. SNS without a topic KMS key remains an open finding. |
 | pip-audit | Older pytest had a flagged advisory | Updated before release |
-| PostgreSQL, API and CI | Weak password rejected at DB and API. 14 local tests passed. | Policy applied at both layers |
-| Network review | 5432 denied from untrusted sources and allowed from worker | Verified with TCP probes |
+| PostgreSQL, API and CI | API rejects 15 characters and accepts 16 with or without punctuation. The Terraform test checks freshly generated credentials. | 14 application tests and one Terraform test passed locally |
+| Network review | TCP probes blocked from untrusted sources and accepted from a worker. Both public ALB paths were blocked in AWS Reachability Analyzer. | TCP probes and AWS configuration analysis |
 | Storage review | Private bucket, SSE-S3, encrypted disks, URL expiry | Verified |
 | IAM / TLS review | Instance profiles and scoped OIDC. Trusted-certificate HTTPS probe succeeded. | Lab certificate requires trust anchor |
 
-[Trivy evidence](docs/evidence/steps-34-38/35-trivy-terraform-findings.txt) · [CI workflow](.github/workflows/ci.yml) · [Password test](docs/evidence/steps-39-47/44-pytest.txt)
+[Trivy evidence](docs/evidence/steps-34-38/35-trivy-terraform-findings.txt) · [CI workflow](.github/workflows/ci.yml) · [API password tests](tests/test_app.py) · [Generated credential test](terraform/tests/database-passwords.tftest.hcl)
 
 ## 11. Infrastructure as Code
 
 The Terraform root composes network, security, storage, iam, database, loadbalancer, cluster and monitoring. Kubernetes resources live under k8s/ and deploy/monitoring/. Bootstrap and release scripts live under scripts/. Variant inputs are in terraform.tfvars. terraform fmt -check -recursive and terraform validate are CI checks and passed locally on 7 December.
 
-The local backend uses terraform/.terraform/state/terraform.tfstate. Git ignores state and plans. The enclosing state directory has mode 0700. State backups should remain within that restricted directory or encrypted storage. Generated secrets and the TLS private key must be handled as sensitive state. The live budget is ci-gaisin-kassym-7587-budget, while the module declares a -monthly name. Review that difference before a full apply or import.
+The local backend uses terraform/.terraform/state/terraform.tfstate in a restricted directory. Git ignores state and plans. Terraform now uses the existing **ci-gaisin-kassym-7587-budget** name with a USD 25 limit and actual-spend alerts at 50%, 80% and 100%. The existing budget was imported into the local state under module.monitoring.aws_budgets_budget.monthly.
 
-**Evidence boundary.** The timed destroy → apply reproduction test (step 55) remains pending. The live deployment and local validation show current operation. Several monitoring and load-test changes are in the working copy and need a reviewed commit before the public repository represents the full tested configuration.
+The monitoring and load-test changes were merged into public main in [PR #3](https://github.com/KasymM3/ci-gaisin-kassym-7587/pull/3) at 396d37b, with [GitHub Actions passing](https://github.com/KasymM3/ci-gaisin-kassym-7587/actions/runs/47809410250). The timed destroy/apply rebuild (step 55) remains pending.
 
 <!-- page -->
 
@@ -244,11 +244,11 @@ The controlled worker-zone drill put the us-east-1b worker in standby, cordoned 
 | Scope | Amount (USD) | Basis |
 | --- | --- | --- |
 | Workload, 24/7 | $129.16/month | AWS Pricing Calculator $126.16 plus $3.00 for one dashboard at list price, before credits |
-| Account usage, 3–6 Dec UTC | $3.02 | Cost Explorer, estimated UnblendedCost before credits |
-| Account credits, same window | -$3.02 | Cost Explorer Credit grouping |
+| Account usage, 1–7 Dec UTC | $4.04 | Cost Explorer UnblendedCost before credits, estimated. 7 Dec is partial. |
+| Account credits, same window | -$4.04 | Cost Explorer Credit grouping |
 | Account net, same window | $0.00 | Rounded to cents |
 
-The 730-hour estimate assumes baseline capacity, 0.25 average ALB LCU and small test data volumes. The Cost Explorer view does not isolate this project by Project tag, so the billed line reports the account and period. See the [itemized cost calculation](docs/cost/COST.md). Final teardown proof (step 59) remains pending.
+The 730-hour estimate assumes baseline capacity, 0.25 average ALB LCU and small test data volumes. The platform is sized for short deployment and test windows. Cost Explorer shows estimated account-wide usage through the partial 7 December billing day, below the $25 threshold at export. A final total requires the full billing window. Final teardown proof (step 59) remains pending after grading. [Itemized cost calculation](docs/cost/COST.md) · [Refreshed billing evidence](docs/cost/cost-explorer-07-dec-refresh.json)
 
 <!-- page -->
 

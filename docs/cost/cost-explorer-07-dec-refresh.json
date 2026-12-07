@@ -1,0 +1,70 @@
+{
+  "queried_utc": "2026-12-07T13:15:37+00:00",
+  "scope": "AWS account, 1 December inclusive to 8 December exclusive, 7 December partial at query",
+  "metric": "UnblendedCost",
+  "daily": [
+    {
+      "utc_day": "2026-12-01",
+      "estimated": true,
+      "unblended_usd_by_record_type": {
+        "Credit": "-0.0462584694",
+        "Tax": "0",
+        "Usage": "0.0462584604"
+      }
+    },
+    {
+      "utc_day": "2026-12-02",
+      "estimated": true,
+      "unblended_usd_by_record_type": {
+        "Credit": "-0.0462634694",
+        "Usage": "0.0462634604"
+      }
+    },
+    {
+      "utc_day": "2026-12-03",
+      "estimated": true,
+      "unblended_usd_by_record_type": {
+        "Credit": "-0.0462584694",
+        "Usage": "0.0462584604"
+      }
+    },
+    {
+      "utc_day": "2026-12-04",
+      "estimated": true,
+      "unblended_usd_by_record_type": {
+        "Credit": "-0.1843939863",
+        "Usage": "0.1843939794"
+      }
+    },
+    {
+      "utc_day": "2026-12-05",
+      "estimated": true,
+      "unblended_usd_by_record_type": {
+        "Credit": "-1.2246842988",
+        "Usage": "1.2246842942"
+      }
+    },
+    {
+      "utc_day": "2026-12-06",
+      "estimated": true,
+      "unblended_usd_by_record_type": {
+        "Credit": "-2.1936679138",
+        "Usage": "2.1936679064"
+      }
+    },
+    {
+      "utc_day": "2026-12-07",
+      "estimated": true,
+      "unblended_usd_by_record_type": {
+        "Credit": "-0.2959320883",
+        "Usage": "0.2959320883"
+      }
+    }
+  ],
+  "total_usd": {
+    "Credit": "-4.0374586954",
+    "Tax": "0",
+    "Usage": "4.0374586495"
+  },
+  "net_usd": "-4.59E-8"
+}

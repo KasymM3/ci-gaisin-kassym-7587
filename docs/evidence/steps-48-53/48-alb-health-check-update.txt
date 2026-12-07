@@ -1,0 +1,31 @@
+Configured live ALB target group ci-gaisin-kassym-7587-app.
+Before change: 30 s interval, 5 s timeout, 3 healthy and 3 unhealthy threshold.
+{
+    "Path": "/readyz",
+    "IntervalSeconds": 10,
+    "TimeoutSeconds": 5,
+    "HealthyThreshold": 3,
+    "UnhealthyThreshold": 2
+}
+
+Target state before: ["healthy","healthy"]
+Target state after: ["healthy","healthy"]
+
+HTTPS GET /readyz, certificate validated.
+Timestamp UTC	HTTP status
+2026-12-07T13:17:50Z	200
+2026-12-07T13:17:51Z	200
+2026-12-07T13:17:53Z	200
+2026-12-07T13:17:55Z	200
+2026-12-07T13:17:56Z	200
+2026-12-07T13:17:58Z	200
+2026-12-07T13:18:00Z	200
+2026-12-07T13:18:01Z	200
+2026-12-07T13:18:03Z	200
+2026-12-07T13:18:04Z	200
+2026-12-07T13:18:06Z	200
+2026-12-07T13:18:08Z	200
+
+Final readiness response
+{"ready":true,"checks":{"db":true,"storage":true}}
+The abrupt worker termination drill was not repeated.

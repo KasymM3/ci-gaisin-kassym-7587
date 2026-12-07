@@ -118,13 +118,27 @@ def test_password_checker(client):
 
 
 @pytest.mark.parametrize(
-    ("password", "accepted", "has_symbol"),
-    [("Short123", False, False), ("CloudPodcast2026Ab", True, False), ("CloudPodcast2026Ab!", True, True)],
+    ("password", "length", "accepted", "has_symbol"),
+    [
+        ("CloudPodcast26A", 15, False, False),
+        ("CloudPodcast26Ab", 16, True, False),
+        ("CloudPodcast26A!", 16, True, True),
+    ],
 )
-def test_variant_password_policy(client, password, accepted, has_symbol):
-    result = client.post("/api/admin/check-password", json={"password": password}).json()
+def test_variant_password_policy(app_env, monkeypatch, password, length, accepted, has_symbol):
+    monkeypatch.setenv("PASSWORD_MIN_LENGTH", "16")
+    monkeypatch.setenv("PASSWORD_REQUIRE_SYMBOL", "false")
+
+    assert len(password) == length
+    with TestClient(create_app()) as client:
+        response = client.post("/api/admin/check-password", json={"password": password})
+
+    assert response.status_code == 200
+    result = response.json()
     assert result["ok"] is accepted
+    assert result["min_length"] == 16
     assert result["require_symbol"] is False
+    assert result["rules"]["min_length"] is accepted
     assert result["rules"]["has_symbol"] is has_symbol
 
 
